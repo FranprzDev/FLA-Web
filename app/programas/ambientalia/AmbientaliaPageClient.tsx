@@ -2,6 +2,7 @@
 
 import ProgramHeader from "@/components/programs/ProgramHeader";
 import ProgramDescription from "@/components/programs/ProgramDescription";
+import ProgramMap from "@/components/programs/ProgramMap";
 import ProgramVideo from "@/components/programs/ProgramVideo";
 import Requirements from "@/components/programs/Requirements";
 import EnrollmentInfo from "@/components/programs/EnrollmentInfo";
@@ -41,6 +42,8 @@ export default function AmbientaliaPageClient() {
           modality={data.modality}
           colors={data.colors}
         />
+
+        <ProgramMap colors={data.colors} />
 
         <ProgramVideo video={data.video} colors={data.colors} />
 
