@@ -10,7 +10,7 @@ export interface MapFrame {
 
 export const AMERICAS_FRAME_FULL: MapFrame = { x: 0, y: 0, width: 1000, height: 1263 };
 
-export const AMERICAS_FRAME_WIDE: MapFrame = { x: 0, y: 395.8, width: 1000, height: 694.3 };
+export const AMERICAS_FRAME_WIDE: MapFrame = { x: 110, y: 350, width: 1000, height: 694.3 };
 
 export interface AmbientaliaSite {
   name: string;
@@ -19,6 +19,7 @@ export interface AmbientaliaSite {
   href: string;
   mapX: number;
   mapY: number;
+  labelSide: "left" | "right";
 }
 
 export const AMBIENTALIA_SITES: AmbientaliaSite[] = [
@@ -29,6 +30,7 @@ export const AMBIENTALIA_SITES: AmbientaliaSite[] = [
     href: "/mar-chiquita",
     mapX: 765,
     mapY: 1007.7,
+    labelSide: "right",
   },
   {
     name: "Tucumán",
@@ -37,6 +39,7 @@ export const AMBIENTALIA_SITES: AmbientaliaSite[] = [
     href: "/tucuman",
     mapX: 748.6,
     mapY: 976.7,
+    labelSide: "left",
   },
   {
     name: "Mono Lake",
@@ -45,5 +48,6 @@ export const AMBIENTALIA_SITES: AmbientaliaSite[] = [
     href: "/mono-lake",
     mapX: 364.3,
     mapY: 484.1,
+    labelSide: "right",
   },
 ];

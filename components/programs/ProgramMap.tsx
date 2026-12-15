@@ -89,7 +89,13 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
               style={{ backgroundColor: colors.accent }}
             />
             {!isWide && (
-              <span className="pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap text-[11px] font-fla text-white/85">
+              <span
+                className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[11px] font-fla text-white/85 ${
+                  site.labelSide === "left"
+                    ? "right-[calc(50%+12px)]"
+                    : "left-[calc(50%+12px)]"
+                }`}
+              >
                 {site.name}
               </span>
             )}
@@ -111,11 +117,14 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
             <br />
             <span style={{ color: colors.accent }}>tres orillas</span>
           </h2>
-          <p className="mt-4 max-w-sm text-sm text-white/70 md:mt-6 md:text-lg">
-            Ambientalia se lleva adelante en sitios importantes para las aves playeras, sobre todo
-            en lagos salados. Elegí un punto del mapa.
-          </p>
         </div>
+        <p
+          className="pointer-events-none relative z-20 max-w-md px-4 pb-4 text-sm text-white/70 md:absolute md:bottom-10 md:left-10 md:max-w-xs md:px-0 md:pb-0 md:text-base lg:bottom-14 lg:left-16 lg:max-w-sm lg:text-lg"
+          style={{ textAlign: "left" }}
+        >
+          Ambientalia se lleva adelante en sitios importantes para las aves playeras, sobre todo en
+          lagos salados. Elegí un punto del mapa.
+        </p>
 
         {frames.map(({ key, frame, className, aspect }) => (
           <div key={key} className={`relative w-full ${className}`} style={{ aspectRatio: aspect }}>
@@ -168,15 +177,15 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
             }}
           >
             <div className="rounded-2xl border border-white/15 bg-[#052a1e]/90 p-4 shadow-xl backdrop-blur-sm">
-              <p className="font-fla text-lg text-white">{active.fullName}</p>
+              <p className="font-fla text-lg text-white" style={{ textAlign: "left" }}>{active.fullName}</p>
               <p
                 className="mt-0.5 text-xs uppercase tracking-[0.16em]"
-                style={{ color: colors.accent }}
+                style={{ color: colors.accent, textAlign: "left" }}
               >
                 {active.country}
               </p>
-              <p className="mt-2 text-sm leading-snug text-white/75">{siteCopy[active.href]}</p>
-              <p className="mt-3 text-sm font-fla text-white">Ver la página →</p>
+              <p className="mt-2 text-sm leading-snug text-white/75" style={{ textAlign: "left" }}>{siteCopy[active.href]}</p>
+              <p className="mt-3 text-sm font-fla text-white" style={{ textAlign: "left" }}>Ver la página →</p>
             </div>
           </div>
         )}
@@ -189,11 +198,16 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
             href={site.href}
             className="rounded-2xl border border-white/15 bg-white/5 p-4 transition-colors hover:bg-white/10"
           >
-            <p className="font-fla text-lg text-white">{site.fullName}</p>
-            <p className="mt-0.5 text-xs uppercase tracking-[0.16em]" style={{ color: colors.accent }}>
+            <p className="font-fla text-lg text-white" style={{ textAlign: "left" }}>{site.fullName}</p>
+            <p
+              className="mt-0.5 text-xs uppercase tracking-[0.16em]"
+              style={{ color: colors.accent, textAlign: "left" }}
+            >
               {site.country}
             </p>
-            <p className="mt-2 text-sm leading-snug text-white/75">{siteCopy[site.href]}</p>
+            <p className="mt-2 text-sm leading-snug text-white/75" style={{ textAlign: "left" }}>
+              {siteCopy[site.href]}
+            </p>
           </Link>
         ))}
       </div>
