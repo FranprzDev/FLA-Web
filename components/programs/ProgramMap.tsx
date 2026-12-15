@@ -157,14 +157,14 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
 
         {active && (
           <div
-            className="pointer-events-none absolute z-30 hidden w-64 -translate-x-1/2 md:block"
+            className="pointer-events-none absolute z-30 hidden w-64 md:block"
             style={{
               left: `${pct(active.mapX, AMERICAS_FRAME_WIDE.x, AMERICAS_FRAME_WIDE.width)}%`,
               top: `${pct(active.mapY, AMERICAS_FRAME_WIDE.y, AMERICAS_FRAME_WIDE.height)}%`,
-              marginTop:
+              transform:
                 pct(active.mapY, AMERICAS_FRAME_WIDE.y, AMERICAS_FRAME_WIDE.height) < 35
-                  ? "28px"
-                  : "calc(-100% - 28px)",
+                  ? "translate(-50%, 28px)"
+                  : "translate(-50%, calc(-100% - 28px))",
             }}
           >
             <div className="rounded-2xl border border-white/15 bg-[#052a1e]/90 p-4 shadow-xl backdrop-blur-sm">
