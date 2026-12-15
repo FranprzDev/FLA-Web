@@ -105,7 +105,7 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
       style={{ background: "linear-gradient(160deg, #052a1e 0%, #0a4531 55%, #093a29 100%)" }}
     >
       <div className="relative w-full">
-        <div className="pointer-events-none absolute left-4 top-8 z-20 max-w-md md:left-10 md:top-10 lg:left-16 lg:top-14 lg:max-w-xl">
+        <div className="pointer-events-none relative left-0 top-0 z-20 max-w-md px-4 pt-10 pb-2 md:absolute md:left-10 md:top-10 md:max-w-md md:px-0 md:pt-0 lg:left-16 lg:top-14 lg:max-w-xl">
           <h2 className="text-4xl leading-[0.95] text-white md:text-6xl lg:text-7xl font-fla">
             Un mismo proyecto,
             <br />
