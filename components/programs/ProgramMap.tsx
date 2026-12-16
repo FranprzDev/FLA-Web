@@ -45,7 +45,7 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
     {
       key: "wide",
       frame: AMERICAS_FRAME_WIDE,
-      className: "hidden md:ml-auto md:block md:h-[85vh] md:w-auto",
+      className: "hidden md:ml-auto md:block md:h-[calc(100vh-13rem)] md:w-auto",
       aspect: `${AMERICAS_FRAME_WIDE.width} / ${AMERICAS_FRAME_WIDE.height}`,
     },
   ];
