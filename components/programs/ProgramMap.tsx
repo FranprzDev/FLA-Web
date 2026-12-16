@@ -36,22 +36,48 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
   const active = AMBIENTALIA_SITES.find((site) => site.href === activeSite);
 
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<HTMLDivElement | null>(null);
-  const [shift, setShift] = useState(0);
+  const [dims, setDims] = useState({ width: 0, height: 0 });
   const { scrollYProgress } = useScroll({ target: scrollRef, offset: ["start start", "end end"] });
-  const mapY = useTransform(scrollYProgress, [0, 1], [0, -shift]);
 
   useEffect(() => {
     const measure = () => {
-      const el = mapRef.current;
+      const el = stageRef.current;
       if (!el) return;
-      const viewport = window.innerHeight;
-      setShift(Math.max(0, el.offsetHeight - viewport));
+      setDims({ width: el.clientWidth, height: el.clientHeight });
     };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
   }, []);
+
+  const CAMERA_ZOOM = 1.35;
+  const cameraScale = (dims.width * CAMERA_ZOOM) / AMERICAS_FRAME_WIDE.width;
+  const camera = (mapX: number, mapY: number) => ({
+    x: Math.min(
+      0,
+      Math.max(
+        dims.width - AMERICAS_FRAME_WIDE.width * cameraScale,
+        dims.width / 2 - (mapX - AMERICAS_FRAME_WIDE.x) * cameraScale,
+      ),
+    ),
+    y: Math.min(
+      0,
+      Math.max(
+        dims.height - AMERICAS_FRAME_WIDE.height * cameraScale,
+        dims.height / 2 - (mapY - AMERICAS_FRAME_WIDE.y) * cameraScale,
+      ),
+    ),
+  });
+
+  const monoSite = AMBIENTALIA_SITES.find((site) => site.href === "/mono-lake");
+  const marSite = AMBIENTALIA_SITES.find((site) => site.href === "/mar-chiquita");
+  const cameraFrom = camera(monoSite?.mapX ?? 364.3, monoSite?.mapY ?? 484.1);
+  const cameraTo = camera(marSite?.mapX ?? 765, marSite?.mapY ?? 1007.7);
+  const cameraMid = { x: (cameraFrom.x + cameraTo.x) / 2, y: (cameraFrom.y + cameraTo.y) / 2 };
+  const mapX = useTransform(scrollYProgress, [0, 0.55, 1], [cameraFrom.x, cameraMid.x, cameraTo.x]);
+  const mapY = useTransform(scrollYProgress, [0, 0.55, 1], [cameraFrom.y, cameraMid.y, cameraTo.y]);
 
   const frames: { key: string; frame: MapFrame; className: string; aspect: string }[] = [
     {
@@ -148,7 +174,8 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
       style={{ background: "linear-gradient(160deg, #052a1e 0%, #0a4531 55%, #093a29 100%)" }}
     >
       <div className="relative w-full">
-        <div className="pointer-events-none relative left-0 top-0 z-20 max-w-md px-4 pt-52 pb-2 md:absolute md:left-10 md:top-[11rem] md:max-w-xs md:px-0 md:pt-0 lg:left-8 lg:top-[11rem] lg:max-w-xs">
+
+        <div className="pointer-events-none relative left-0 top-0 z-20 max-w-md px-4 pt-52 pb-2 md:hidden">
           <h2 className="text-4xl leading-[0.95] text-white md:text-5xl lg:text-6xl font-fla">
             Un mismo proyecto,
             <br />
@@ -189,9 +216,30 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
           </div>
         </div>
 
-        <div ref={scrollRef} className="relative hidden md:block">
-          <div className="relative">
-            <motion.div style={{ y: 0 }}>
+        <div ref={scrollRef} className="relative hidden md:block md:h-[300vh]">
+          <div ref={stageRef} className="sticky top-[12rem] h-[calc(100vh-13rem)] overflow-hidden">
+            <div className="pointer-events-none absolute left-8 top-4 z-30 hidden max-w-xs md:block">
+              <h2 className="text-5xl leading-[0.95] text-white lg:text-6xl font-fla">
+                Un mismo proyecto,
+                <br />
+                <span style={{ color: colors.accent }}>tres orillas</span>
+              </h2>
+              <p
+                className="mt-6 max-w-[16rem] text-sm text-white/70"
+                style={{ textAlign: "left" }}
+              >
+                Ambientalia se lleva adelante en sitios importantes para las aves playeras, sobre
+                todo en lagos salados. Elegí un punto del mapa.
+              </p>
+            </div>
+            <motion.div
+              style={{
+                x: reduceMotion ? 0 : mapX,
+                y: reduceMotion ? 0 : mapY,
+                width: reduceMotion ? "100%" : `${CAMERA_ZOOM * 100}%`,
+              }}
+              className="absolute left-0 top-0"
+            >
               <div
                 ref={mapRef}
                 className="relative w-full"
