@@ -76,12 +76,22 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
               setActiveSite(null);
               setZoomed(false);
             }}
-            className="group relative flex h-12 w-12 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
+            className="group relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
           >
             <span
               aria-hidden="true"
               className="absolute h-9 w-9 rounded-full opacity-20 transition-all duration-300 group-hover:h-12 group-hover:w-12 group-hover:opacity-45 group-focus-visible:h-14 group-focus-visible:w-14 group-focus-visible:opacity-50"
               style={{ backgroundColor: colors.accent }}
+            />
+            <span
+              aria-hidden="true"
+              className="absolute rounded-full border transition-all duration-500 ease-out"
+              style={{
+                width: active?.href === site.href ? 44 : 30,
+                height: active?.href === site.href ? 44 : 30,
+                borderColor: active?.href === site.href ? colors.accent : "rgba(242,191,39,0.45)",
+                opacity: active?.href === site.href ? 0.95 : 0.7,
+              }}
             />
             <span
               aria-hidden="true"
