@@ -74,7 +74,15 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
   const monoSite = AMBIENTALIA_SITES.find((site) => site.href === "/mono-lake");
   const marSite = AMBIENTALIA_SITES.find((site) => site.href === "/mar-chiquita");
   const cameraFrom = camera(monoSite?.mapX ?? 364.3, monoSite?.mapY ?? 484.1);
-  const cameraTo = camera(marSite?.mapX ?? 765, marSite?.mapY ?? 1007.7);
+  const cameraToRaw = camera(marSite?.mapX ?? 765, marSite?.mapY ?? 1007.7);
+  const southEdge = AMERICAS_FRAME_WIDE.height;
+  const cameraTo = {
+    x: cameraToRaw.x,
+    y: Math.max(
+      cameraToRaw.y,
+      dims.height + 192 + 24 - southEdge * cameraScale,
+    ),
+  };
   const cameraMid = { x: (cameraFrom.x + cameraTo.x) / 2, y: (cameraFrom.y + cameraTo.y) / 2 };
   const mapX = useTransform(scrollYProgress, [0, 0.55, 1], [cameraFrom.x, cameraMid.x, cameraTo.x]);
   const mapY = useTransform(scrollYProgress, [0, 0.55, 1], [cameraFrom.y, cameraMid.y, cameraTo.y]);
@@ -217,7 +225,7 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
         </div>
 
         <div ref={scrollRef} className="relative hidden md:block md:h-[300vh]">
-          <div ref={stageRef} className="sticky top-[12rem] h-[calc(100vh-13rem)] overflow-hidden">
+          <div ref={stageRef} className="sticky top-[12rem] h-[calc(100vh-12rem)] overflow-hidden">
             <div className="pointer-events-none absolute left-8 top-4 z-30 hidden max-w-xs md:block">
               <h2 className="text-5xl leading-[0.95] text-white lg:text-6xl font-fla">
                 Un mismo proyecto,
