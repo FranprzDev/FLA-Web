@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
   AMBIENTALIA_SITES,
   AMERICAS_FRAME_FULL,
@@ -35,6 +35,24 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
   const reduceMotion = useReducedMotion();
   const active = AMBIENTALIA_SITES.find((site) => site.href === activeSite);
 
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<HTMLDivElement | null>(null);
+  const [shift, setShift] = useState(0);
+  const { scrollYProgress } = useScroll({ target: scrollRef, offset: ["start start", "end end"] });
+  const mapY = useTransform(scrollYProgress, [0, 1], [0, -shift]);
+
+  useEffect(() => {
+    const measure = () => {
+      const el = mapRef.current;
+      if (!el) return;
+      const viewport = window.innerHeight;
+      setShift(Math.max(0, el.offsetHeight - viewport));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
   const frames: { key: string; frame: MapFrame; className: string; aspect: string }[] = [
     {
       key: "full",
@@ -45,7 +63,7 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
     {
       key: "wide",
       frame: AMERICAS_FRAME_WIDE,
-      className: "hidden md:block",
+      className: "hidden md:ml-auto md:mr-56 md:block md:h-[calc(100vh-12rem)] md:w-auto lg:mr-56",
       aspect: `${AMERICAS_FRAME_WIDE.width} / ${AMERICAS_FRAME_WIDE.height}`,
     },
   ];
@@ -76,7 +94,7 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
               setActiveSite(null);
               setZoomed(false);
             }}
-            className="group relative flex h-4 w-4 cursor-pointer items-center justify-center rounded-full md:h-8 md:w-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
+            className="group relative flex h-4 w-4 cursor-pointer items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
           >
             <span
               aria-hidden="true"
@@ -99,7 +117,7 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
               style={{ backgroundColor: colors.accent }}
             />
             <span
-              className={`pointer-events-none absolute top-1/2 w-[150px] -translate-y-1/2 md:w-[180px] ${
+              className={`absolute top-1/2 w-[150px] -translate-y-1/2 md:w-[180px] ${
                 site.labelSide === "left"
                   ? "right-[calc(50%+14px)] text-right"
                   : "left-[calc(50%+14px)] text-left"
@@ -126,12 +144,12 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
   return (
     <section
       id="mapa-ambientalia"
-      className="relative w-full overflow-hidden"
+      className="relative w-full overflow-hidden md:overflow-visible"
       style={{ background: "linear-gradient(160deg, #052a1e 0%, #0a4531 55%, #093a29 100%)" }}
     >
       <div className="relative w-full">
-        <div className="pointer-events-none relative left-0 top-0 z-20 max-w-md px-4 pt-52 pb-2 md:absolute md:left-10 md:top-[13rem] md:max-w-md md:px-0 md:pt-0 lg:left-8 lg:top-[13rem] lg:max-w-md">
-          <h2 className="text-4xl leading-[0.95] text-white md:text-6xl lg:text-7xl font-fla">
+        <div className="pointer-events-none relative left-0 top-0 z-20 max-w-md px-4 pt-52 pb-2 md:absolute md:left-10 md:top-[11rem] md:max-w-xs md:px-0 md:pt-0 lg:left-8 lg:top-[11rem] lg:max-w-xs">
+          <h2 className="text-4xl leading-[0.95] text-white md:text-5xl lg:text-6xl font-fla">
             Un mismo proyecto,
             <br />
             <span style={{ color: colors.accent }}>tres orillas</span>
@@ -145,68 +163,89 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
           </p>
         </div>
 
-        {frames.map(({ key, frame, className, aspect }) => (
-          <div key={key} className={`relative w-full ${className}`} style={{ aspectRatio: aspect }}>
-            <div
-              className="absolute inset-0"
-              style={{
-                transform: zoomed ? "scale(1.08)" : "scale(1)",
-                transformOrigin: active
-                  ? `${pct(active.mapX, frame.x, frame.width)}% ${pct(active.mapY, frame.y, frame.height)}%`
-                  : "50% 50%",
-                transition: reduceMotion
-                  ? "none"
-                  : "transform 800ms cubic-bezier(0.22, 1, 0.36, 1)",
-              }}
-            >
-              <svg
-                viewBox={viewBoxOf(frame)}
-                className="h-full w-full"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path
-                  d={AMERICAS_MAP_PATH}
-                  fill="rgba(255,255,255,0.07)"
-                  stroke="rgba(216,238,203,0.5)"
-                  strokeWidth="1.6"
-                  strokeLinejoin="round"
-                  vectorEffect="non-scaling-stroke"
-                  style={{
-                    transition: reduceMotion ? "none" : "opacity 400ms ease",
-                    opacity: active ? 0.4 : 1,
-                  }}
-                />
-              </svg>
-              {renderMarkers(frame, key === "wide")}
-            </div>
-          {active && (
-            <div
-              className="pointer-events-none absolute z-30 hidden w-64 md:block"
-              style={{
-                left: `${pct(active.mapX, frame.x, frame.width)}%`,
-                top: `${pct(active.mapY, frame.y, frame.height)}%`,
-                transform:
-                  pct(active.mapY, frame.y, frame.height) < 35
-                    ? "translate(-50%, 28px)"
-                    : "translate(-50%, calc(-100% - 28px))",
-              }}
-            >
-              <div className="rounded-2xl border border-white/15 bg-[#052a1e]/90 p-4 shadow-xl backdrop-blur-sm">
-                <p className="font-fla text-lg text-white" style={{ textAlign: "left" }}>{active.fullName}</p>
-                <p
-                  className="mt-0.5 text-xs uppercase tracking-[0.16em]"
-                  style={{ color: colors.accent, textAlign: "left" }}
-                >
-                  {active.country}
-                </p>
-                <p className="mt-2 text-sm leading-snug text-white/75" style={{ textAlign: "left" }}>{siteCopy[active.href]}</p>
-                <p className="mt-3 text-sm font-fla text-white" style={{ textAlign: "left" }}>Ver la página →</p>
-              </div>
-            </div>
-          )}
+        <div className="relative w-full md:hidden" style={{ aspectRatio: `${AMERICAS_FRAME_FULL.width} / ${AMERICAS_FRAME_FULL.height}` }}>
+          <div
+            className="absolute inset-0"
+            style={{
+              transform: zoomed ? "scale(1.08)" : "scale(1)",
+              transformOrigin: active
+                ? `${pct(active.mapX, AMERICAS_FRAME_FULL.x, AMERICAS_FRAME_FULL.width)}% ${pct(active.mapY, AMERICAS_FRAME_FULL.y, AMERICAS_FRAME_FULL.height)}%`
+                : "50% 50%",
+              transition: reduceMotion ? "none" : "transform 800ms cubic-bezier(0.22, 1, 0.36, 1)",
+            }}
+          >
+            <svg viewBox={viewBoxOf(AMERICAS_FRAME_FULL)} className="h-full w-full" aria-hidden="true" focusable="false">
+              <path
+                d={AMERICAS_MAP_PATH}
+                fill="rgba(255,255,255,0.07)"
+                stroke="rgba(216,238,203,0.5)"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+                vectorEffect="non-scaling-stroke"
+                style={{ transition: reduceMotion ? "none" : "opacity 400ms ease", opacity: active ? 0.4 : 1 }}
+              />
+            </svg>
+            {renderMarkers(AMERICAS_FRAME_FULL, false)}
           </div>
-        ))}
+        </div>
+
+        <div ref={scrollRef} className="relative hidden md:block">
+          <div className="relative">
+            <motion.div style={{ y: 0 }}>
+              <div
+                ref={mapRef}
+                className="relative w-full"
+                style={{ aspectRatio: `${AMERICAS_FRAME_WIDE.width} / ${AMERICAS_FRAME_WIDE.height}` }}
+              >
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    transform: zoomed ? "scale(1.08)" : "scale(1)",
+                    transformOrigin: active
+                      ? `${pct(active.mapX, AMERICAS_FRAME_WIDE.x, AMERICAS_FRAME_WIDE.width)}% ${pct(active.mapY, AMERICAS_FRAME_WIDE.y, AMERICAS_FRAME_WIDE.height)}%`
+                      : "50% 50%",
+                    transition: reduceMotion ? "none" : "transform 800ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  }}
+                >
+                  <svg viewBox={viewBoxOf(AMERICAS_FRAME_WIDE)} className="h-full w-full" aria-hidden="true" focusable="false">
+                    <path
+                      d={AMERICAS_MAP_PATH}
+                      fill="rgba(255,255,255,0.07)"
+                      stroke="rgba(216,238,203,0.5)"
+                      strokeWidth="1.6"
+                      strokeLinejoin="round"
+                      vectorEffect="non-scaling-stroke"
+                      style={{ transition: reduceMotion ? "none" : "opacity 400ms ease", opacity: active ? 0.4 : 1 }}
+                    />
+                  </svg>
+                  {renderMarkers(AMERICAS_FRAME_WIDE, true)}
+                </div>
+                {active && (
+                  <div
+                    className="pointer-events-none absolute z-30 hidden w-64 md:block"
+                    style={{
+                      left: `${pct(active.mapX, AMERICAS_FRAME_WIDE.x, AMERICAS_FRAME_WIDE.width)}%`,
+                      top: `${pct(active.mapY, AMERICAS_FRAME_WIDE.y, AMERICAS_FRAME_WIDE.height)}%`,
+                      transform:
+                        pct(active.mapY, AMERICAS_FRAME_WIDE.y, AMERICAS_FRAME_WIDE.height) < 35
+                          ? "translate(-50%, 28px)"
+                          : "translate(-50%, calc(-100% - 28px))",
+                    }}
+                  >
+                    <div className="rounded-2xl border border-white/15 bg-[#052a1e]/90 p-4 shadow-xl backdrop-blur-sm">
+                      <p className="font-fla text-lg text-white" style={{ textAlign: "left" }}>{active.fullName}</p>
+                      <p className="mt-0.5 text-xs uppercase tracking-[0.16em]" style={{ color: colors.accent, textAlign: "left" }}>
+                        {active.country}
+                      </p>
+                      <p className="mt-2 text-sm leading-snug text-white/75" style={{ textAlign: "left" }}>{siteCopy[active.href]}</p>
+                      <p className="mt-3 text-sm font-fla text-white" style={{ textAlign: "left" }}>Ver la página →</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </div>
+        </div>
       </div>
 
       <div className="mx-auto grid w-full max-w-2xl gap-3 px-4 pb-14 md:hidden">
