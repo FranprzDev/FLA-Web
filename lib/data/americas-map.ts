@@ -10,7 +10,7 @@ export interface MapFrame {
 
 export const AMERICAS_FRAME_FULL: MapFrame = { x: 0, y: 0, width: 1000, height: 1263 };
 
-export const AMERICAS_FRAME_WIDE: MapFrame = { x: 110, y: 350, width: 1000, height: 694.3 };
+export const AMERICAS_FRAME_WIDE: MapFrame = { x: 110, y: 195, width: 1000, height: 845 };
 
 export interface AmbientaliaSite {
   name: string;

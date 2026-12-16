@@ -45,7 +45,7 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
     {
       key: "wide",
       frame: AMERICAS_FRAME_WIDE,
-      className: "hidden md:block",
+      className: "hidden md:ml-auto md:block md:h-[85vh] md:w-auto",
       aspect: `${AMERICAS_FRAME_WIDE.width} / ${AMERICAS_FRAME_WIDE.height}`,
     },
   ];
@@ -76,26 +76,26 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
               setActiveSite(null);
               setZoomed(false);
             }}
-            className="group relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
+            className="group relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-full md:h-8 md:w-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
           >
             <span
               aria-hidden="true"
-              className="absolute h-9 w-9 rounded-full opacity-20 transition-all duration-300 group-hover:h-12 group-hover:w-12 group-hover:opacity-45 group-focus-visible:h-14 group-focus-visible:w-14 group-focus-visible:opacity-50"
+              className="absolute h-6 w-6 rounded-full opacity-25 transition-all duration-300 group-hover:h-9 group-hover:w-9 group-hover:opacity-45 group-focus-visible:h-10 group-focus-visible:w-10 group-focus-visible:opacity-50"
               style={{ backgroundColor: colors.accent }}
             />
             <span
               aria-hidden="true"
               className="absolute rounded-full border transition-all duration-500 ease-out"
               style={{
-                width: active?.href === site.href ? 44 : 30,
-                height: active?.href === site.href ? 44 : 30,
+                width: active?.href === site.href ? 30 : 22,
+                height: active?.href === site.href ? 30 : 22,
                 borderColor: active?.href === site.href ? colors.accent : "rgba(242,191,39,0.45)",
                 opacity: active?.href === site.href ? 0.95 : 0.7,
               }}
             />
             <span
               aria-hidden="true"
-              className="relative h-3.5 w-3.5 rounded-full border-2 border-white shadow-lg transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-125 md:h-4 md:w-4"
+              className="relative h-2.5 w-2.5 rounded-full border-2 border-white shadow-lg transition-transform duration-300 group-hover:scale-125 group-focus-visible:scale-150 md:h-3 md:w-3"
               style={{ backgroundColor: colors.accent }}
             />
             {!isWide && (
@@ -121,7 +121,7 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
       style={{ background: "linear-gradient(160deg, #052a1e 0%, #0a4531 55%, #093a29 100%)" }}
     >
       <div className="relative w-full">
-        <div className="pointer-events-none relative left-0 top-0 z-20 max-w-md px-4 pt-10 pb-2 md:absolute md:left-10 md:top-10 md:max-w-md md:px-0 md:pt-0 lg:left-16 lg:top-14 lg:max-w-xl">
+        <div className="pointer-events-none relative left-0 top-0 z-20 max-w-md px-4 pt-10 pb-2 md:absolute md:left-10 md:top-10 md:max-w-md md:px-0 md:pt-0 lg:left-8 lg:top-10 lg:max-w-md">
           <h2 className="text-4xl leading-[0.95] text-white md:text-6xl lg:text-7xl font-fla">
             Un mismo proyecto,
             <br />
@@ -171,34 +171,33 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
               </svg>
               {renderMarkers(frame, key === "wide")}
             </div>
+          {active && (
+            <div
+              className="pointer-events-none absolute z-30 hidden w-64 md:block"
+              style={{
+                left: `${pct(active.mapX, frame.x, frame.width)}%`,
+                top: `${pct(active.mapY, frame.y, frame.height)}%`,
+                transform:
+                  pct(active.mapY, frame.y, frame.height) < 35
+                    ? "translate(-50%, 28px)"
+                    : "translate(-50%, calc(-100% - 28px))",
+              }}
+            >
+              <div className="rounded-2xl border border-white/15 bg-[#052a1e]/90 p-4 shadow-xl backdrop-blur-sm">
+                <p className="font-fla text-lg text-white" style={{ textAlign: "left" }}>{active.fullName}</p>
+                <p
+                  className="mt-0.5 text-xs uppercase tracking-[0.16em]"
+                  style={{ color: colors.accent, textAlign: "left" }}
+                >
+                  {active.country}
+                </p>
+                <p className="mt-2 text-sm leading-snug text-white/75" style={{ textAlign: "left" }}>{siteCopy[active.href]}</p>
+                <p className="mt-3 text-sm font-fla text-white" style={{ textAlign: "left" }}>Ver la página →</p>
+              </div>
+            </div>
+          )}
           </div>
         ))}
-
-        {active && (
-          <div
-            className="pointer-events-none absolute z-30 hidden w-64 md:block"
-            style={{
-              left: `${pct(active.mapX, AMERICAS_FRAME_WIDE.x, AMERICAS_FRAME_WIDE.width)}%`,
-              top: `${pct(active.mapY, AMERICAS_FRAME_WIDE.y, AMERICAS_FRAME_WIDE.height)}%`,
-              transform:
-                pct(active.mapY, AMERICAS_FRAME_WIDE.y, AMERICAS_FRAME_WIDE.height) < 35
-                  ? "translate(-50%, 28px)"
-                  : "translate(-50%, calc(-100% - 28px))",
-            }}
-          >
-            <div className="rounded-2xl border border-white/15 bg-[#052a1e]/90 p-4 shadow-xl backdrop-blur-sm">
-              <p className="font-fla text-lg text-white" style={{ textAlign: "left" }}>{active.fullName}</p>
-              <p
-                className="mt-0.5 text-xs uppercase tracking-[0.16em]"
-                style={{ color: colors.accent, textAlign: "left" }}
-              >
-                {active.country}
-              </p>
-              <p className="mt-2 text-sm leading-snug text-white/75" style={{ textAlign: "left" }}>{siteCopy[active.href]}</p>
-              <p className="mt-3 text-sm font-fla text-white" style={{ textAlign: "left" }}>Ver la página →</p>
-            </div>
-          </div>
-        )}
       </div>
 
       <div className="mx-auto grid w-full max-w-2xl gap-3 px-4 pb-14 md:hidden">
