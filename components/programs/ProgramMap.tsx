@@ -45,7 +45,7 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
     {
       key: "wide",
       frame: AMERICAS_FRAME_WIDE,
-      className: "hidden md:ml-auto md:block md:h-[calc(100vh-13rem)] md:w-auto",
+      className: "hidden md:block",
       aspect: `${AMERICAS_FRAME_WIDE.width} / ${AMERICAS_FRAME_WIDE.height}`,
     },
   ];
@@ -76,7 +76,7 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
               setActiveSite(null);
               setZoomed(false);
             }}
-            className="group relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-full md:h-8 md:w-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
+            className="group relative flex h-4 w-4 cursor-pointer items-center justify-center rounded-full md:h-8 md:w-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
           >
             <span
               aria-hidden="true"
@@ -98,17 +98,26 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
               className="relative h-2.5 w-2.5 rounded-full border-2 border-white shadow-lg transition-transform duration-300 group-hover:scale-125 group-focus-visible:scale-150 md:h-3 md:w-3"
               style={{ backgroundColor: colors.accent }}
             />
-            {!isWide && (
-              <span
-                className={`pointer-events-none absolute top-1/2 -translate-y-1/2 whitespace-nowrap text-[11px] font-fla text-white/85 ${
-                  site.labelSide === "left"
-                    ? "right-[calc(50%+12px)]"
-                    : "left-[calc(50%+12px)]"
-                }`}
-              >
+            <span
+              className={`pointer-events-none absolute top-1/2 w-[150px] -translate-y-1/2 md:w-[180px] ${
+                site.labelSide === "left"
+                  ? "right-[calc(50%+14px)] text-right"
+                  : "left-[calc(50%+14px)] text-left"
+              }`}
+            >
+              <span className="block whitespace-nowrap font-fla text-[11px] leading-tight text-white md:text-[13px]">
                 {site.name}
               </span>
-            )}
+              <span
+                className="hidden text-[9px] uppercase leading-tight tracking-[0.14em] md:block"
+                style={{ color: colors.accent }}
+              >
+                {site.country}
+              </span>
+              <span className="mt-0.5 hidden text-[11px] leading-snug text-white/60 md:block">
+                {site.tagline}
+              </span>
+            </span>
           </Link>
         </motion.div>
       );
@@ -121,20 +130,20 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
       style={{ background: "linear-gradient(160deg, #052a1e 0%, #0a4531 55%, #093a29 100%)" }}
     >
       <div className="relative w-full">
-        <div className="pointer-events-none relative left-0 top-0 z-20 max-w-md px-4 pt-10 pb-2 md:absolute md:left-10 md:top-10 md:max-w-md md:px-0 md:pt-0 lg:left-8 lg:top-10 lg:max-w-md">
+        <div className="pointer-events-none relative left-0 top-0 z-20 max-w-md px-4 pt-52 pb-2 md:absolute md:left-10 md:top-[13rem] md:max-w-md md:px-0 md:pt-0 lg:left-8 lg:top-[13rem] lg:max-w-md">
           <h2 className="text-4xl leading-[0.95] text-white md:text-6xl lg:text-7xl font-fla">
             Un mismo proyecto,
             <br />
             <span style={{ color: colors.accent }}>tres orillas</span>
           </h2>
+          <p
+            className="mt-6 max-w-sm text-sm text-white/70 md:mt-8 md:text-base lg:text-lg"
+            style={{ textAlign: "left" }}
+          >
+            Ambientalia se lleva adelante en sitios importantes para las aves playeras, sobre todo
+            en lagos salados. Elegí un punto del mapa.
+          </p>
         </div>
-        <p
-          className="pointer-events-none relative z-20 max-w-md px-4 pb-4 text-sm text-white/70 md:absolute md:bottom-10 md:left-10 md:max-w-xs md:px-0 md:pb-0 md:text-base lg:bottom-14 lg:left-16 lg:max-w-sm lg:text-lg"
-          style={{ textAlign: "left" }}
-        >
-          Ambientalia se lleva adelante en sitios importantes para las aves playeras, sobre todo en
-          lagos salados. Elegí un punto del mapa.
-        </p>
 
         {frames.map(({ key, frame, className, aspect }) => (
           <div key={key} className={`relative w-full ${className}`} style={{ aspectRatio: aspect }}>

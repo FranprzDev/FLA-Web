@@ -27,6 +27,7 @@ export default function AmbientaliaPageClient() {
     <>
 
       <main className="min-h-screen bg-[linear-gradient(180deg,#ffffff_0%,#f4f9ee_18%,#ffffff_42%,#ffffff_100%)]">
+        <ProgramMap colors={data.colors} />
         <ProgramHeader
           title={data.title}
           description={data.shortDescription}
@@ -42,8 +43,6 @@ export default function AmbientaliaPageClient() {
           modality={data.modality}
           colors={data.colors}
         />
-
-        <ProgramMap colors={data.colors} />
 
         <ProgramVideo video={data.video} colors={data.colors} />
 

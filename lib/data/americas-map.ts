@@ -10,7 +10,7 @@ export interface MapFrame {
 
 export const AMERICAS_FRAME_FULL: MapFrame = { x: 0, y: 0, width: 1000, height: 1263 };
 
-export const AMERICAS_FRAME_WIDE: MapFrame = { x: 110, y: 195, width: 1000, height: 845 };
+export const AMERICAS_FRAME_WIDE: MapFrame = { x: 0, y: 0, width: 1000, height: 1263 };
 
 export interface AmbientaliaSite {
   name: string;
@@ -20,6 +20,7 @@ export interface AmbientaliaSite {
   mapX: number;
   mapY: number;
   labelSide: "left" | "right";
+  tagline: string;
 }
 
 export const AMBIENTALIA_SITES: AmbientaliaSite[] = [
@@ -31,6 +32,7 @@ export const AMBIENTALIA_SITES: AmbientaliaSite[] = [
     mapX: 765,
     mapY: 1007.7,
     labelSide: "right",
+    tagline: "Donde nació el programa",
   },
   {
     name: "Tucumán",
@@ -40,6 +42,7 @@ export const AMBIENTALIA_SITES: AmbientaliaSite[] = [
     mapX: 748.6,
     mapY: 976.7,
     labelSide: "left",
+    tagline: "El sitio nuevo de 2026",
   },
   {
     name: "Mono Lake",
@@ -49,5 +52,6 @@ export const AMBIENTALIA_SITES: AmbientaliaSite[] = [
     mapX: 364.3,
     mapY: 484.1,
     labelSide: "right",
+    tagline: "El lago hermano en California",
   },
 ];
