@@ -44,8 +44,8 @@ export default function MonoLakePage() {
         {
           title: "Un lago salado del otro lado del continente",
           paragraphs: [
-            "Experiencia Ambientalia también se implementa en lagos de Estados Unidos: Mono, el Gran Lago Salado, Walker y Abert. En cada uno lo lleva adelante un socio local, con su propia duración, actividades y enfoque.",
-            "Mono Lake es el más cercano al programa de Ansenuza: mismo tipo de ecosistema, mismas aves playeras y una comunidad que enfrenta problemas parecidos a los de Mar Chiquita.",
+            "Mono Lake está en California, al este de la Sierra Nevada, y comparte con Mar Chiquita lo que importa: agua salada sin salida al mar, aves playeras que dependen de él y una comunidad que discute cómo usarlo sin secarlo.",
+            "El programa también se implementa en otros lagos de Estados Unidos, el Gran Lago Salado, Walker y Abert, cada uno con un socio local y con su propia duración y actividades. Mono es el más cercano a la experiencia de Ansenuza.",
           ],
         },
         {

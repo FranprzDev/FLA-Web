@@ -42,10 +42,10 @@ export default function TucumanPage() {
       ]}
       sections={[
         {
-          title: "Un programa que se adapta a cada sitio",
+          title: "El río Salí como punto de partida",
           paragraphs: [
-            "Ambientalia se lleva adelante en cada lugar con un socio local, y por eso la duración, las actividades y el enfoque cambian. En Tucumán el eje es la cuenca Salí-Dulce: aprender a leer el río, reconocer sus amenazas y pensar qué puede hacer cada escuela para cuidarlo.",
-            "Es la misma idea que sostiene el programa desde 2021 en la Laguna Mar Chiquita, aplicada a un ecosistema de río en lugar de un humedal salado.",
+            "El Salí atraviesa San Miguel de Tucumán y sigue viaje hacia el sur hasta desembocar en la Laguna Mar Chiquita. El programa en Tucumán arranca ahí: leer el río, reconocer sus amenazas y pensar qué puede hacer cada escuela para cuidarlo.",
+            "Ambientalia se lleva adelante en cada sitio con un socio local, y por eso la duración, las actividades y el enfoque cambian. En Tucumán el eje es la cuenca Salí-Dulce, un ecosistema de río en lugar de un humedal salado, con la misma idea que el programa sostiene desde 2021 en Ansenuza.",
           ],
         },
         {
