@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useTranslation } from "react-i18next";
 import { AMBIENTALIA_DATA } from "@/lib/data/programs";
 import type { ProgramColors } from "./types";
 
@@ -19,7 +22,7 @@ export interface PlaceLink {
   detail: string;
 }
 
-interface PlacePageProps {
+export interface PlaceContent {
   title: string;
   region: string;
   coordinates: string;
@@ -29,20 +32,37 @@ interface PlacePageProps {
   otherPlaces: PlaceLink[];
 }
 
+interface PlacePageProps {
+  es: PlaceContent;
+  en: PlaceContent;
+}
+
 const colors: ProgramColors = AMBIENTALIA_DATA.colors;
 
-export default function PlacePage({
-  title,
-  region,
-  coordinates,
-  lead,
-  facts,
-  sections,
-  otherPlaces,
-}: PlacePageProps) {
+const CHROME = {
+  es: {
+    siteLabel: "Sitio del programa",
+    others: "Los otros sitios",
+    back: "Volver a Experiencia Ambientalia",
+    write: "Escribir a la fundación",
+  },
+  en: {
+    siteLabel: "Program site",
+    others: "The other sites",
+    back: "Back to Experiencia Ambientalia",
+    write: "Write to the foundation",
+  },
+};
+
+export default function PlacePage({ es, en }: PlacePageProps) {
+  const { i18n } = useTranslation();
+  const isEn = i18n.language.startsWith("en");
+  const content = isEn ? en : es;
+  const chrome = isEn ? CHROME.en : CHROME.es;
+
   return (
     <main className="min-h-screen bg-[linear-gradient(180deg,#ffffff_0%,#f4f9ee_18%,#ffffff_42%,#ffffff_100%)]">
-      <div className="container mx-auto px-4 pb-16 pt-10 md:pb-24 md:pt-14">
+      <div className="container mx-auto px-4 pb-16 pt-[9.5rem] md:pb-24 md:pt-[10rem]">
         <div className="mx-auto max-w-3xl">
           <Link
             href="/programas/ambientalia"
@@ -56,19 +76,19 @@ export default function PlacePage({
               className="mb-2 text-xs uppercase tracking-[0.18em]"
               style={{ color: colors.secondary }}
             >
-              Sitio del programa
+              {chrome.siteLabel}
             </p>
             <h1 className="text-4xl leading-tight md:text-5xl font-fla" style={{ color: colors.primary }}>
-              {title}
+              {content.title}
             </h1>
-            <p className="mt-3 text-base text-gray-600 md:text-lg">{region}</p>
-            <p className="mt-1 text-sm text-gray-400">{coordinates}</p>
+            <p className="mt-3 text-base text-gray-600 md:text-lg">{content.region}</p>
+            <p className="mt-1 text-sm text-gray-400">{content.coordinates}</p>
           </header>
 
-          <p className="mt-6 text-lg leading-relaxed text-gray-700 md:text-xl">{lead}</p>
+          <p className="mt-6 text-lg leading-relaxed text-gray-700 md:text-xl">{content.lead}</p>
 
           <dl className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-4 md:gap-4">
-            {facts.map((fact) => (
+            {content.facts.map((fact) => (
               <div
                 key={fact.label}
                 className="rounded-2xl border p-4"
@@ -83,7 +103,7 @@ export default function PlacePage({
           </dl>
 
           <div className="mt-10 space-y-8 md:mt-12 md:space-y-10">
-            {sections.map((section) => (
+            {content.sections.map((section) => (
               <section key={section.title}>
                 <h2 className="mb-3 text-2xl md:text-3xl font-fla" style={{ color: colors.secondary }}>
                   {section.title}
@@ -115,10 +135,10 @@ export default function PlacePage({
 
           <section className="mt-12 md:mt-16">
             <h2 className="mb-4 text-2xl md:text-3xl font-fla" style={{ color: colors.secondary }}>
-              Los otros sitios
+              {chrome.others}
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
-              {otherPlaces.map((place) => (
+              {content.otherPlaces.map((place) => (
                 <Link
                   key={place.href}
                   href={place.href}
@@ -140,14 +160,14 @@ export default function PlacePage({
               className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm text-white transition-opacity hover:opacity-90"
               style={{ backgroundColor: colors.primary }}
             >
-              Volver a Experiencia Ambientalia
+              {chrome.back}
             </Link>
             <Link
               href="/contactanos"
               className="inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm transition-colors hover:bg-white"
               style={{ borderColor: `${colors.primary}44`, color: colors.primary }}
             >
-              Escribir a la fundación
+              {chrome.write}
             </Link>
           </div>
         </div>

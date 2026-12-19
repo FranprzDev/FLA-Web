@@ -12,9 +12,26 @@ import {
 } from "@/lib/data/americas-map";
 import type { ProgramColors } from "./types";
 
+export interface ProgramMapCopy {
+  titleA: string;
+  titleB: string;
+  body: string;
+  ariaLabel: (fullName: string, country: string) => string;
+}
+
 interface ProgramMapProps {
   colors: ProgramColors;
+  copy?: ProgramMapCopy;
+  english?: boolean;
 }
+
+const DEFAULT_COPY: ProgramMapCopy = {
+  titleA: "Un mismo proyecto,",
+  titleB: "tres orillas",
+  body:
+    "Ambientalia se lleva adelante en sitios importantes para las aves playeras, sobre todo en lagos salados. Elegí un punto del mapa.",
+  ariaLabel: (fullName, country) => `${fullName}, ${country}: ver la página del sitio`,
+};
 
 const siteCopy: Record<string, string> = {
   "/mar-chiquita":
@@ -29,7 +46,7 @@ function viewBoxOf(frame: MapFrame) {
   return `${frame.x} ${frame.y} ${frame.width} ${frame.height}`;
 }
 
-export default function ProgramMap({ colors }: ProgramMapProps) {
+export default function ProgramMap({ colors, copy = DEFAULT_COPY, english = false }: ProgramMapProps) {
   const [activeSite, setActiveSite] = useState<string | null>(null);
   const [zoomed, setZoomed] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -118,7 +135,7 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
         >
           <Link
             href={site.href}
-            aria-label={`${site.fullName}, ${site.country}: ver la página del sitio`}
+            aria-label={copy.ariaLabel(site.fullName, english && site.countryEn ? site.countryEn : site.country)}
             onMouseEnter={() => setActiveSite(site.href)}
             onFocus={() => {
               setActiveSite(site.href);
@@ -164,10 +181,10 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
                 className="hidden text-[9px] uppercase leading-tight tracking-[0.14em] md:block"
                 style={{ color: colors.accent }}
               >
-                {site.country}
+                {english && site.countryEn ? site.countryEn : site.country}
               </span>
               <span className="mt-0.5 hidden text-[11px] leading-snug text-white/60 md:block">
-                {site.tagline}
+                {english && site.taglineEn ? site.taglineEn : site.tagline}
               </span>
             </span>
           </Link>
@@ -185,16 +202,15 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
 
         <div className="pointer-events-none relative left-0 top-0 z-20 max-w-md px-4 pt-52 pb-2 md:hidden">
           <h2 className="text-4xl leading-[0.95] text-white md:text-5xl lg:text-6xl font-fla">
-            Un mismo proyecto,
+            {copy.titleA}
             <br />
-            <span style={{ color: colors.accent }}>tres orillas</span>
+            <span style={{ color: colors.accent }}>{copy.titleB}</span>
           </h2>
           <p
             className="mt-6 max-w-sm text-sm text-white/70 md:mt-8 md:text-base lg:text-lg"
             style={{ textAlign: "left" }}
           >
-            Ambientalia se lleva adelante en sitios importantes para las aves playeras, sobre todo
-            en lagos salados. Elegí un punto del mapa.
+            {copy.body}
           </p>
         </div>
 
@@ -228,16 +244,15 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
           <div ref={stageRef} className="sticky top-[12rem] h-[calc(100vh-12rem)] overflow-hidden">
             <div className="pointer-events-none absolute left-8 top-4 z-30 hidden max-w-xs md:block">
               <h2 className="text-5xl leading-[0.95] text-white lg:text-6xl font-fla">
-                Un mismo proyecto,
+                {copy.titleA}
                 <br />
-                <span style={{ color: colors.accent }}>tres orillas</span>
+                <span style={{ color: colors.accent }}>{copy.titleB}</span>
               </h2>
               <p
                 className="mt-6 max-w-[16rem] text-sm text-white/70"
                 style={{ textAlign: "left" }}
               >
-                Ambientalia se lleva adelante en sitios importantes para las aves playeras, sobre
-                todo en lagos salados. Elegí un punto del mapa.
+                {copy.body}
               </p>
             </div>
             <motion.div
@@ -316,7 +331,7 @@ export default function ProgramMap({ colors }: ProgramMapProps) {
               className="mt-0.5 text-xs uppercase tracking-[0.16em]"
               style={{ color: colors.accent, textAlign: "left" }}
             >
-              {site.country}
+              {english && site.countryEn ? site.countryEn : site.country}
             </p>
             <p className="mt-2 text-sm leading-snug text-white/75" style={{ textAlign: "left" }}>
               {siteCopy[site.href]}

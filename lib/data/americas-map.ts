@@ -21,6 +21,8 @@ export interface AmbientaliaSite {
   mapY: number;
   labelSide: "left" | "right";
   tagline: string;
+  countryEn?: string;
+  taglineEn?: string;
 }
 
 export const AMBIENTALIA_SITES: AmbientaliaSite[] = [
@@ -33,6 +35,8 @@ export const AMBIENTALIA_SITES: AmbientaliaSite[] = [
     mapY: 1007.7,
     labelSide: "right",
     tagline: "Donde nació el programa",
+    countryEn: "Argentina",
+    taglineEn: "Where the program began",
   },
   {
     name: "Tucumán",
@@ -43,6 +47,8 @@ export const AMBIENTALIA_SITES: AmbientaliaSite[] = [
     mapY: 976.7,
     labelSide: "left",
     tagline: "El sitio nuevo de 2026",
+    countryEn: "Argentina",
+    taglineEn: "The new site for 2026",
   },
   {
     name: "Mono Lake",
@@ -53,5 +59,7 @@ export const AMBIENTALIA_SITES: AmbientaliaSite[] = [
     mapY: 484.1,
     labelSide: "right",
     tagline: "El lago hermano en California",
+    countryEn: "United States",
+    taglineEn: "The sister lake in California",
   },
 ];
