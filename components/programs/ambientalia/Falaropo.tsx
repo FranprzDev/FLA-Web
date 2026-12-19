@@ -25,7 +25,9 @@ const CROWN =
   "M84 252C90 240 102 234 116 236C126 238 132 242 135 248C120 240 100 242 88 256Z";
 
 const FACE =
-  "M82 266C88 260 98 261 103 268C108 276 105 285 96 288C87 290 80 283 80 275Z";
+  "M79 266C87 263 95 262 102 264C110 266 117 269 122 272C116 276 107 278 99 276C90 274 82 271 79 266Z";
+
+const BILL = "M100 258.8 4 262.3 100 265.8Z";
 
 const BACK = "#7c4a30";
 const CHESTNUT = "#a4552f";
@@ -50,6 +52,7 @@ export default function Falaropo({ size = 64, className, style }: FalaropoProps)
           <path d={OUTLINE} />
         </clipPath>
       </defs>
+      <path d={BILL} fill={DARK} />
       <g clipPath={`url(#${clipId})`}>
         <path d={OUTLINE} fill={BACK} />
         <path d={WING} fill={WING_DARK} />
@@ -58,8 +61,7 @@ export default function Falaropo({ size = 64, className, style }: FalaropoProps)
         <path d={CROWN} fill={DARK} />
         <path d={FACE} fill={CREAM} />
       </g>
-      <path d="M62 268 10 262" stroke={DARK} strokeWidth={2.6} strokeLinecap="round" />
-      <circle cx="108" cy="252" r="3.2" fill={DARK} />
+      <circle cx="101" cy="254" r="2.8" fill={DARK} />
       <path d="M250 300 200 318" stroke={DARK} strokeWidth={3} strokeLinecap="round" />
       <path d="M262 303 212 322" stroke={DARK} strokeWidth={3} strokeLinecap="round" />
     </svg>
