@@ -30,6 +30,15 @@ dd.text-center {
   text-justify: none !important;
 }
 
+/* Footer copy reads left-aligned, never justified */
+footer p,
+footer li,
+footer dd,
+footer blockquote {
+  text-align: left;
+  text-justify: none;
+}
+
 html {
   overflow-x: clip !important;
   scroll-behavior: smooth;
