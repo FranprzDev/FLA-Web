@@ -791,7 +791,20 @@ export const DECIDIR_CON_CIENCIA_DATA_EN: ProgramData = {
   ],
   sponsors: [
     {
-      name: 'STEM Fund by Latimpacto, driven by Lenovo and BHP Foundation'
+      name: 'STEM Fund by Latimpacto',
+      logo: '/images/Logos/aliados/fondo-stem.webp'
+    },
+    {
+      name: 'Latimpacto',
+      logo: '/images/Logos/aliados/latimpacto.webp'
+    },
+    {
+      name: 'Lenovo',
+      logo: '/images/Logos/aliados/lenovo.webp'
+    },
+    {
+      name: 'BHP Foundation',
+      logo: '/images/Logos/aliados/bhp-foundation.webp'
     }
   ],
   gallery: {
@@ -939,22 +952,35 @@ export const LIDERES_DATA_EN: ProgramData = {
       icon: 'Rocket'
     }
   ],
-  stats: [],
+  stats: [
+    {
+      label: 'In-person gatherings among participants from different programs',
+      value: '6'
+    },
+    {
+      label: 'Virtual training sessions every year',
+      value: '+3'
+    },
+    {
+      label: 'External opportunities shared in the Opportunity Mix',
+      value: '+160'
+    }
+  ],
   successStories: [
     {
-      title: 'Milagros Tacacho',
+      title: 'Milagros Tacacho · FUTURAS 2023',
       description:
         'Honestly, I am extremely grateful to the Lideres staff and FLA in general, because thanks to you I was able to better understand what I like and the initiatives I can take or create. It makes me very happy to stay connected with myself and improve every day with new tools. Please keep sharing opportunities and smiles.',
       link: 'https://www.linkedin.com/posts/fundaci%C3%B3n-l%C3%ADderes-de-ansenuza_l%C3%ADderes-activity-7330652674113060865-Cj5Y?utm_source=share&utm_medium=member_desktop&rcm=ACoAADca_hwBU7Nri-goKb9Z9UJBItH8_u7ihkc'
     },
     {
-      title: 'Guillermina Rieznik',
+      title: 'Guillermina Rieznik · FUTURAS 2023 · ImpulsaTEC 2024',
       description:
         'I want to use this space to say that I love all the magic you share through the passion you put into everything. You are a wonderful staff.',
       link: 'https://www.linkedin.com/posts/fundaci%C3%B3n-l%C3%ADderes-de-ansenuza_l%C3%ADderes-activity-7330652674113060865-Cj5Y?utm_source=share&utm_medium=member_desktop&rcm=ACoAADca_hwBU7Nri-goKb9Z9UJBItH8_u7ihkc'
     },
     {
-      title: 'Marilyn Mercado',
+      title: 'Marilyn Mercado · Experiencia Ambientalia 2021 · ImpulsaTEC 2024',
       description:
         'I congratulate the staff for everything they do. I have taken advantage of many opportunities.',
       link: 'https://www.linkedin.com/posts/fundaci%C3%B3n-l%C3%ADderes-de-ansenuza_l%C3%ADderes-activity-7330652674113060865-Cj5Y?utm_source=share&utm_medium=member_desktop&rcm=ACoAADca_hwBU7Nri-goKb9Z9UJBItH8_u7ihkc'
@@ -987,12 +1013,12 @@ export const LIDERES_DATA_EN: ProgramData = {
     {
       question: 'I took part in FLA many years ago. Can I join the community now?',
       answer:
-        'Yes, you can belong to Lideres. Send us an email with your name and the program you belonged to at comunidad@lideresdeansenuza.org and we will tell you the next steps.'
+        'Yes, you can belong to Lideres. Send us an email with your name and the program you belonged to at <a href="mailto:comunidad@lideresdeansenuza.org" style="text-decoration: underline; font-weight: 600; color: #8f130d;">comunidad@lideresdeansenuza.org</a> and we will tell you the next steps.'
     },
     {
       question: 'If I was a mentor, speaker, or teacher in an FLA program, can I belong to the community?',
       answer:
-        'Yes, you can belong to Lideres. Send us an email with your name and the program you belonged to at comunidad@lideresdeansenuza.org and we will tell you the next steps.'
+        'Yes, you can belong to Lideres. Send us an email with your name and the program you belonged to at <a href="mailto:comunidad@lideresdeansenuza.org" style="text-decoration: underline; font-weight: 600; color: #8f130d;">comunidad@lideresdeansenuza.org</a> and we will tell you the next steps.'
     }
   ],
   sponsors: [

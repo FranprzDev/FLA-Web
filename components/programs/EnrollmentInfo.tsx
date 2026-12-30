@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { motion } from "framer-motion";
+import type { ReactNode } from "react";
 import { Calendar, FileText } from "lucide-react";
 import type { ProgramColors } from "./types";
 import { useTranslation } from "react-i18next";
@@ -13,6 +14,35 @@ interface EnrollmentInfoProps {
   availablePeriod?: string;
   colors: ProgramColors;
   isHistorical?: boolean;
+}
+
+const EMAIL_PATTERN = /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+
+function linkifyEmails(text: string, color: string): ReactNode[] {
+  const parts: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  EMAIL_PATTERN.lastIndex = 0;
+  while ((match = EMAIL_PATTERN.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    parts.push(
+      <a
+        key={match.index}
+        href={`mailto:${match[0]}`}
+        className="font-semibold underline"
+        style={{ color }}
+      >
+        {match[0]}
+      </a>
+    );
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
 }
 
 export default function EnrollmentInfo({
@@ -54,7 +84,7 @@ export default function EnrollmentInfo({
             <div className="mb-6 flex items-start gap-4">
               <FileText size={32} style={{ color: strongColor }} className="mt-1 flex-shrink-0" />
               <p className="text-lg leading-relaxed text-gray-700">
-                {description}{" "}
+                {linkifyEmails(description, strongColor)}{" "}
                 {registrationUrl && registrationLabel && (
                   <a
                     href={registrationUrl}

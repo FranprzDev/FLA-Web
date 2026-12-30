@@ -49,12 +49,15 @@ interface StatCardProps {
 }
 
 function StatCard({ stat, index, color }: StatCardProps) {
+  const { i18n } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true });
   const numericValue = parseInt(stat.value.replace(/\D/g, "")) || 0;
   const prefix = stat.value.match(/^\D+/)?.[0] || "";
   const suffix = stat.value.match(/\D+$/)?.[0] || "";
   const count = useCountAnimation(numericValue, isInView);
+  const locale = i18n.language?.startsWith("en") ? "en-US" : "es-AR";
+  const formattedCount = count.toLocaleString(locale);
   // Los números son grandes/negrita (AA para texto grande exige 3:1).
   const strongColor = getAccessibleTextColor(color, "#ffffff", 3);
   const cardBackground = `${color}14`;
@@ -78,7 +81,7 @@ function StatCard({ stat, index, color }: StatCardProps) {
             style={{ color: strongColor }}
           >
             {prefix}
-            {count}
+            {formattedCount}
             {suffix}
           </span>
         </div>

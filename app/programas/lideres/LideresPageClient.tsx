@@ -6,6 +6,7 @@ import ProgramVideo from "@/components/programs/ProgramVideo";
 import Requirements from "@/components/programs/Requirements";
 import EnrollmentInfo from "@/components/programs/EnrollmentInfo";
 import ProgramStages from "@/components/programs/ProgramStages";
+import ImpactStats from "@/components/programs/ImpactStats";
 import SuccessStories from "@/components/programs/SuccessStories";
 import BlogLinks from "@/components/programs/BlogLinks";
 import FAQ from "@/components/programs/FAQ";
@@ -57,6 +58,11 @@ export default function LideresPageClient() {
 
       <ProgramStages
         stages={data.stages}
+        colors={data.colors}
+      />
+
+      <ImpactStats
+        stats={data.stats}
         colors={data.colors}
       />
 

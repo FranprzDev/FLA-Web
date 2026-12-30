@@ -8,6 +8,7 @@ import EnrollmentInfo from "@/components/programs/EnrollmentInfo";
 import ProgramStages from "@/components/programs/ProgramStages";
 import ImpactStats from "@/components/programs/ImpactStats";
 import SuccessStories from "@/components/programs/SuccessStories";
+import FAQ from "@/components/programs/FAQ";
 import Sponsors from "@/components/programs/Sponsors";
 import Gallery from "@/components/programs/Gallery";
 import { useTranslation } from "react-i18next";
@@ -70,7 +71,12 @@ export default function DecidirConCienciaPageClient() {
         />
       )}
 
-      <Sponsors sponsors={data.sponsors} />
+      <FAQ
+        faqs={data.faqs}
+        colors={data.colors}
+      />
+
+      <Sponsors sponsors={data.sponsors} showSponsors />
 
       <Gallery
         type={data.gallery.type}

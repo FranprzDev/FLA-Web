@@ -16,7 +16,7 @@ const LOGO_FILE_BY_SLUG: Record<string, string> = {
   impulsatec: "Impulsatec",
   "ciencia-fuera-de-la-caja": "Ciencia fuera de la caja",
   "aventura-matematica": "Aventura Matemagica",
-  "decidir-con-ciencia": "Decidir_con_Ciencia.png"
+  "decidir-con-ciencia": "Decidir_con_Ciencia"
 };
 
 const LOGO_SIZE_CLASS_BY_SLUG: Record<string, string> = {

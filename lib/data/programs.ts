@@ -692,10 +692,7 @@ export const CIENCIA_FUERA_DE_LA_CAJA_DATA: ProgramData = {
   ],
   gallery: {
     type: 'images',
-    images: [
-      "public/images/programs_sliders/lideres/1.jpg",
-      "/images/programs_sliders/lideres/2.jpg"
-    ]
+    images: []
   },
   colors: {
     primary: "#06b6d4",
@@ -814,7 +811,20 @@ export const DECIDIR_CON_CIENCIA_DATA: ProgramData = {
   ],
   sponsors: [
     {
-      name: "Fondo STEM de Latimpacto, impulsado por Lenovo y BHP Foundation"
+      name: "Fondo STEM de Latimpacto",
+      logo: "/images/Logos/aliados/fondo-stem.webp"
+    },
+    {
+      name: "Latimpacto",
+      logo: "/images/Logos/aliados/latimpacto.webp"
+    },
+    {
+      name: "Lenovo",
+      logo: "/images/Logos/aliados/lenovo.webp"
+    },
+    {
+      name: "BHP Foundation",
+      logo: "/images/Logos/aliados/bhp-foundation.webp"
     }
   ],
   gallery: {
@@ -946,20 +956,33 @@ export const LIDERES_DATA: ProgramData = {
       icon: "Rocket"
     }
   ],
-  stats: [],
+  stats: [
+    {
+      label: "Encuentros presenciales entre participantes de distintos programas",
+      value: "6"
+    },
+    {
+      label: "Capacitaciones virtuales anuales",
+      value: "+3"
+    },
+    {
+      label: "Oportunidades externas compartidas en el Mix de Oportunidades",
+      value: "+160"
+    }
+  ],
   successStories: [
     {
-      title: "Milagros Tacacho",
+      title: "Milagros Tacacho · FUTURAS 2023",
       description: "La verdad, estoy sumamente agradecida con el staff de Líderes y FLA en general, porque gracias a ustedes pude comprender mejor lo que me gusta y las iniciativas que puedo tomar o crear. Me hace muy feliz estar conectada conmigo misma y poder mejorar cada día con nuevas herramientas. ¡Sigan compartiendo oportunidades y sonrisas!",
       link: "https://www.linkedin.com/posts/fundaci%C3%B3n-l%C3%ADderes-de-ansenuza_l%C3%ADderes-activity-7330652674113060865-Cj5Y?utm_source=share&utm_medium=member_desktop&rcm=ACoAADca_hwBU7Nri-goKb9Z9UJBItH8_u7ihkc"
     },
     {
-      title: "Guillermina Rieznik",
+      title: "Guillermina Rieznik · FUTURAS 2023 · ImpulsaTEC 2024",
       description: "Aprovechar el espacio para decir que me encanta toda la magia que transmiten con esa pasión que le ponen a todo. Son un staff hermoso 💖💖.",
       link: "https://www.linkedin.com/posts/fundaci%C3%B3n-l%C3%ADderes-de-ansenuza_l%C3%ADderes-activity-7330652674113060865-Cj5Y?utm_source=share&utm_medium=member_desktop&rcm=ACoAADca_hwBU7Nri-goKb9Z9UJBItH8_u7ihkc"
     },
     {
-      title: "Marilyn Mercado",
+      title: "Marilyn Mercado · Experiencia Ambientalia 2021 · ImpulsaTEC 2024",
       description: "Felicito a los del Staff por todo lo q hacen, he aprovechado muchas oportunidades❤❤",
       link: "https://www.linkedin.com/posts/fundaci%C3%B3n-l%C3%ADderes-de-ansenuza_l%C3%ADderes-activity-7330652674113060865-Cj5Y?utm_source=share&utm_medium=member_desktop&rcm=ACoAADca_hwBU7Nri-goKb9Z9UJBItH8_u7ihkc"
     }
@@ -989,11 +1012,11 @@ export const LIDERES_DATA: ProgramData = {
     },
     {
       question: "Si participé de FLA hace muchos años, ¿Puedo ingresar ahora a la comunidad?",
-      answer: "¡Sí, podés ser parte de Líderes! Mandanos un mail con tu nombre y programa que fuiste parte a comunidad@lideresdeansenuza.org para contarte los pasos a seguir."
+      answer: "¡Sí, podés ser parte de Líderes! Mandanos un mail con tu nombre y programa que fuiste parte a <a href=\"mailto:comunidad@lideresdeansenuza.org\" style=\"text-decoration: underline; font-weight: 600; color: #8f130d;\">comunidad@lideresdeansenuza.org</a> para contarte los pasos a seguir."
     },
     {
       question: "Si fui mentor, orador, profesor de algún programa de FLA ¿Puedo ser parte de la comunidad?",
-      answer: "¡Sí, podés ser parte de Líderes! Mandanos un mail con tu nombre y programa que fuiste parte a comunidad@lideresdeansenuza.org para contarte los pasos a seguir."
+      answer: "¡Sí, podés ser parte de Líderes! Mandanos un mail con tu nombre y programa que fuiste parte a <a href=\"mailto:comunidad@lideresdeansenuza.org\" style=\"text-decoration: underline; font-weight: 600; color: #8f130d;\">comunidad@lideresdeansenuza.org</a> para contarte los pasos a seguir."
     }
   ],
   sponsors: [
@@ -1003,7 +1026,10 @@ export const LIDERES_DATA: ProgramData = {
   ],
   gallery: {
     type: 'images',
-    images: []
+    images: [
+      "/images/programs_sliders/lideres/1.webp",
+      "/images/programs_sliders/lideres/2.webp"
+    ]
   },
   colors: {
     primary: "#8f130d",

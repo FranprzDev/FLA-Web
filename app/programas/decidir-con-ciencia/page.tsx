@@ -27,16 +27,16 @@ export const metadata: Metadata = {
     siteName: "Fundación Líderes de Ansenuza",
     images: [
       {
-        url: "/images/Logos/Decidir_con_Ciencia.png",
-        width: 1200,
-        height: 630,
+        url: "/images/Logos/Decidir_con_Ciencia.webp",
+        width: 800,
+        height: 295,
         alt: "Decidir con Ciencia - Pensamiento científico para escuelas secundarias"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/images/Logos/Decidir_con_Ciencia.png"]
+    images: ["/images/Logos/Decidir_con_Ciencia.webp"]
   },
   alternates: {
     canonical: "/programas/decidir-con-ciencia"
