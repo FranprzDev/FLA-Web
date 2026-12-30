@@ -17,12 +17,14 @@ export interface ProgramMapCopy {
   titleB: string;
   body: string;
   ariaLabel: (fullName: string, country: string) => string;
+  selectLabel?: string;
 }
 
 interface ProgramMapProps {
   colors: ProgramColors;
   copy?: ProgramMapCopy;
   english?: boolean;
+  onSelectSite?: (href: string) => void;
 }
 
 const DEFAULT_COPY: ProgramMapCopy = {
@@ -31,6 +33,7 @@ const DEFAULT_COPY: ProgramMapCopy = {
   body:
     "Ambientalia se lleva adelante en sitios importantes para las aves playeras, sobre todo en lagos salados. Elegí un punto del mapa.",
   ariaLabel: (fullName, country) => `${fullName}, ${country}: ver la página del sitio`,
+  selectLabel: "Ver la página →",
 };
 
 const siteCopy: Record<string, string> = {
@@ -46,7 +49,12 @@ function viewBoxOf(frame: MapFrame) {
   return `${frame.x} ${frame.y} ${frame.width} ${frame.height}`;
 }
 
-export default function ProgramMap({ colors, copy = DEFAULT_COPY, english = false }: ProgramMapProps) {
+export default function ProgramMap({
+  colors,
+  copy = DEFAULT_COPY,
+  english = false,
+  onSelectSite,
+}: ProgramMapProps) {
   const [activeSite, setActiveSite] = useState<string | null>(null);
   const [zoomed, setZoomed] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -119,10 +127,78 @@ export default function ProgramMap({ colors, copy = DEFAULT_COPY, english = fals
     },
   ];
 
+  const markerChildren = (href: string, isWide: boolean) => {
+    const site = AMBIENTALIA_SITES.find((item) => item.href === href);
+    if (!site) return null;
+    return (
+      <>
+        <span
+          aria-hidden="true"
+          className="absolute h-6 w-6 rounded-full opacity-25 transition-all duration-300 group-hover:h-9 group-hover:w-9 group-hover:opacity-45 group-focus-visible:h-10 group-focus-visible:w-10 group-focus-visible:opacity-50"
+          style={{ backgroundColor: colors.accent }}
+        />
+        <span
+          aria-hidden="true"
+          className="absolute rounded-full border transition-all duration-500 ease-out"
+          style={{
+            width: active?.href === site.href ? 30 : 22,
+            height: active?.href === site.href ? 30 : 22,
+            borderColor: active?.href === site.href ? colors.accent : "rgba(242,191,39,0.45)",
+            opacity: active?.href === site.href ? 0.95 : 0.7,
+          }}
+        />
+        <span
+          aria-hidden="true"
+          className="relative h-2.5 w-2.5 rounded-full border-2 border-white shadow-lg transition-transform duration-300 group-hover:scale-125 group-focus-visible:scale-150 md:h-3 md:w-3"
+          style={{ backgroundColor: colors.accent }}
+        />
+        <span
+          className={`absolute top-1/2 w-[150px] -translate-y-1/2 md:w-[180px] ${
+            site.labelSide === "left"
+              ? "right-[calc(50%+14px)] text-right"
+              : "left-[calc(50%+14px)] text-left"
+          }`}
+        >
+          <span className="block whitespace-nowrap font-fla text-[11px] leading-tight text-white md:text-[13px]">
+            {site.name}
+          </span>
+          <span
+            className="hidden text-[9px] uppercase leading-tight tracking-[0.14em] md:block"
+            style={{ color: colors.accent }}
+          >
+            {english && site.countryEn ? site.countryEn : site.country}
+          </span>
+          {isWide && (
+            <span className="mt-0.5 hidden text-[11px] leading-snug text-white/60 md:block">
+              {english && site.taglineEn ? site.taglineEn : site.tagline}
+            </span>
+          )}
+        </span>
+      </>
+    );
+  };
+
   const renderMarkers = (frame: MapFrame, isWide: boolean) =>
     AMBIENTALIA_SITES.map((site, index) => {
       const left = pct(site.mapX, frame.x, frame.width);
       const top = pct(site.mapY, frame.y, frame.height);
+      const markerLabel = copy.ariaLabel(
+        site.fullName,
+        english && site.countryEn ? site.countryEn : site.country,
+      );
+      const markerClass =
+        "group relative flex h-4 w-4 cursor-pointer items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80";
+      const markerEvents = {
+        onMouseEnter: () => setActiveSite(site.href),
+        onFocus: () => {
+          setActiveSite(site.href);
+          setZoomed(true);
+        },
+        onBlur: () => {
+          setActiveSite(null);
+          setZoomed(false);
+        },
+      };
       return (
         <motion.div
           key={`${frame.x}-${site.href}`}
@@ -133,61 +209,21 @@ export default function ProgramMap({ colors, copy = DEFAULT_COPY, english = fals
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.45, delay: 0.1 + index * 0.13, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Link
-            href={site.href}
-            aria-label={copy.ariaLabel(site.fullName, english && site.countryEn ? site.countryEn : site.country)}
-            onMouseEnter={() => setActiveSite(site.href)}
-            onFocus={() => {
-              setActiveSite(site.href);
-              setZoomed(true);
-            }}
-            onBlur={() => {
-              setActiveSite(null);
-              setZoomed(false);
-            }}
-            className="group relative flex h-4 w-4 cursor-pointer items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white/80"
-          >
-            <span
-              aria-hidden="true"
-              className="absolute h-6 w-6 rounded-full opacity-25 transition-all duration-300 group-hover:h-9 group-hover:w-9 group-hover:opacity-45 group-focus-visible:h-10 group-focus-visible:w-10 group-focus-visible:opacity-50"
-              style={{ backgroundColor: colors.accent }}
-            />
-            <span
-              aria-hidden="true"
-              className="absolute rounded-full border transition-all duration-500 ease-out"
-              style={{
-                width: active?.href === site.href ? 30 : 22,
-                height: active?.href === site.href ? 30 : 22,
-                borderColor: active?.href === site.href ? colors.accent : "rgba(242,191,39,0.45)",
-                opacity: active?.href === site.href ? 0.95 : 0.7,
-              }}
-            />
-            <span
-              aria-hidden="true"
-              className="relative h-2.5 w-2.5 rounded-full border-2 border-white shadow-lg transition-transform duration-300 group-hover:scale-125 group-focus-visible:scale-150 md:h-3 md:w-3"
-              style={{ backgroundColor: colors.accent }}
-            />
-            <span
-              className={`absolute top-1/2 w-[150px] -translate-y-1/2 md:w-[180px] ${
-                site.labelSide === "left"
-                  ? "right-[calc(50%+14px)] text-right"
-                  : "left-[calc(50%+14px)] text-left"
-              }`}
+          {onSelectSite ? (
+            <button
+              type="button"
+              aria-label={markerLabel}
+              onClick={() => onSelectSite(site.href)}
+              {...markerEvents}
+              className={markerClass}
             >
-              <span className="block whitespace-nowrap font-fla text-[11px] leading-tight text-white md:text-[13px]">
-                {site.name}
-              </span>
-              <span
-                className="hidden text-[9px] uppercase leading-tight tracking-[0.14em] md:block"
-                style={{ color: colors.accent }}
-              >
-                {english && site.countryEn ? site.countryEn : site.country}
-              </span>
-              <span className="mt-0.5 hidden text-[11px] leading-snug text-white/60 md:block">
-                {english && site.taglineEn ? site.taglineEn : site.tagline}
-              </span>
-            </span>
-          </Link>
+              {markerChildren(site.href, isWide)}
+            </button>
+          ) : (
+            <Link href={site.href} aria-label={markerLabel} {...markerEvents} className={markerClass}>
+              {markerChildren(site.href, isWide)}
+            </Link>
+          )}
         </motion.div>
       );
     });
@@ -249,7 +285,7 @@ export default function ProgramMap({ colors, copy = DEFAULT_COPY, english = fals
                 <span style={{ color: colors.accent }}>{copy.titleB}</span>
               </h2>
               <p
-                className="mt-6 max-w-[16rem] text-sm text-white/70"
+                className="mt-6 max-w-[18rem] text-base leading-relaxed text-white/75"
                 style={{ textAlign: "left" }}
               >
                 {copy.body}
@@ -304,12 +340,14 @@ export default function ProgramMap({ colors, copy = DEFAULT_COPY, english = fals
                     }}
                   >
                     <div className="rounded-2xl border border-white/15 bg-[#052a1e]/90 p-4 shadow-xl backdrop-blur-sm">
-                      <p className="font-fla text-lg text-white" style={{ textAlign: "left" }}>{active.fullName}</p>
+                      <p className="font-fla text-xl text-white" style={{ textAlign: "left" }}>{active.fullName}</p>
                       <p className="mt-0.5 text-xs uppercase tracking-[0.16em]" style={{ color: colors.accent, textAlign: "left" }}>
-                        {active.country}
+                        {english && active.countryEn ? active.countryEn : active.country}
                       </p>
-                      <p className="mt-2 text-sm leading-snug text-white/75" style={{ textAlign: "left" }}>{siteCopy[active.href]}</p>
-                      <p className="mt-3 text-sm font-fla text-white" style={{ textAlign: "left" }}>Ver la página →</p>
+                      <p className="mt-2 text-[15px] leading-snug text-white/75" style={{ textAlign: "left" }}>{siteCopy[active.href]}</p>
+                      <p className="mt-3 text-[15px] font-fla text-white" style={{ textAlign: "left" }}>
+                        {copy.selectLabel ?? "Ver la página →"}
+                      </p>
                     </div>
                   </div>
                 )}
@@ -320,24 +358,33 @@ export default function ProgramMap({ colors, copy = DEFAULT_COPY, english = fals
       </div>
 
       <div className="mx-auto grid w-full max-w-2xl gap-3 px-4 pb-14 md:hidden">
-        {AMBIENTALIA_SITES.map((site) => (
-          <Link
-            key={site.href}
-            href={site.href}
-            className="rounded-2xl border border-white/15 bg-white/5 p-4 transition-colors hover:bg-white/10"
-          >
-            <p className="font-fla text-lg text-white" style={{ textAlign: "left" }}>{site.fullName}</p>
-            <p
-              className="mt-0.5 text-xs uppercase tracking-[0.16em]"
-              style={{ color: colors.accent, textAlign: "left" }}
-            >
-              {english && site.countryEn ? site.countryEn : site.country}
-            </p>
-            <p className="mt-2 text-sm leading-snug text-white/75" style={{ textAlign: "left" }}>
-              {siteCopy[site.href]}
-            </p>
-          </Link>
-        ))}
+        {AMBIENTALIA_SITES.map((site) => {
+          const cardClass =
+            "block w-full rounded-2xl border border-white/15 bg-white/5 p-4 text-left transition-colors hover:bg-white/10";
+          const cardContent = (
+            <>
+              <p className="font-fla text-lg text-white" style={{ textAlign: "left" }}>{site.fullName}</p>
+              <p
+                className="mt-0.5 text-xs uppercase tracking-[0.16em]"
+                style={{ color: colors.accent, textAlign: "left" }}
+              >
+                {english && site.countryEn ? site.countryEn : site.country}
+              </p>
+              <p className="mt-2 text-base leading-snug text-white/75" style={{ textAlign: "left" }}>
+                {siteCopy[site.href]}
+              </p>
+            </>
+          );
+          return onSelectSite ? (
+            <button key={site.href} type="button" onClick={() => onSelectSite(site.href)} className={cardClass}>
+              {cardContent}
+            </button>
+          ) : (
+            <Link key={site.href} href={site.href} className={cardClass}>
+              {cardContent}
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

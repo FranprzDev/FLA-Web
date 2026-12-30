@@ -3,11 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fraunces } from "next/font/google";
-import { motion, useReducedMotion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import ProgramMap, { type ProgramMapCopy } from "@/components/programs/ProgramMap";
 import Falaropo from "@/components/programs/ambientalia/Falaropo";
+import { getPlace } from "@/lib/data/places";
 import { AMBIENTALIA_DATA } from "@/lib/data/programs";
 import { AMBIENTALIA_DATA_EN } from "@/lib/data/programs-en";
 
@@ -75,7 +76,7 @@ const TEXTS = {
     shoresKicker: "Las tres orillas",
     shoresTitleA: "Un mismo proyecto,",
     shoresTitleB: "tres orillas",
-    shoresLead: "El programa viaja con las aves. Estas son las tres orillas que hoy sostienen la experiencia.",
+    shoresSelectLabel: "Elegí una orilla para ver su información",
     shoresCta: "Conocer el sitio",
     places: [
       {
@@ -173,7 +174,7 @@ const TEXTS = {
     shoresKicker: "Three shores",
     shoresTitleA: "One project,",
     shoresTitleB: "three shores",
-    shoresLead: "The program travels with the birds. These are the three shores that hold the experience today.",
+    shoresSelectLabel: "Pick a shore to see its information",
     shoresCta: "Visit the site",
     places: [
       {
@@ -217,12 +218,16 @@ const TEXTS = {
   },
 };
 
+const DEFAULT_SHORE = "/mar-chiquita";
+
 export default function AmbientaliaPageClient() {
   const { i18n } = useTranslation();
   const isEn = i18n.language.startsWith("en");
   const data = isEn ? AMBIENTALIA_DATA_EN : AMBIENTALIA_DATA;
   const t = isEn ? TEXTS.en : TEXTS.es;
   const reduceMotion = useReducedMotion();
+
+  const [activeShore, setActiveShore] = useState<string>(DEFAULT_SHORE);
 
   const journeyRef = useRef<HTMLDivElement | null>(null);
   const routeRef = useRef<SVGSVGElement | null>(null);
@@ -249,7 +254,7 @@ export default function AmbientaliaPageClient() {
       const progress = Math.min(1, Math.max(0, (start - rect.top) / span));
       path.style.strokeDashoffset = String(length * (1 - progress));
       const point = path.getPointAtLength(Math.max(1, length * progress));
-      bird.style.transform = `translate(${point.x - 34}px, ${point.y - 24}px)`;
+      bird.style.transform = `translate(${point.x - 34}px, ${point.y - 26}px)`;
       const frontier = rect.top + point.y + 30;
       dots.forEach((dot, index) => {
         const r = dot.getBoundingClientRect();
@@ -304,7 +309,10 @@ export default function AmbientaliaPageClient() {
     titleB: t.mapTitleB,
     body: t.mapBody,
     ariaLabel: (fullName, country) =>
-      isEn ? `${fullName}, ${country}: see the site page` : `${fullName}, ${country}: ver la página del sitio`,
+      isEn
+        ? `${fullName}, ${country}: see its information on this page`
+        : `${fullName}, ${country}: ver su información en esta página`,
+    selectLabel: isEn ? "See the information ↓" : "Ver la información ↓",
   };
 
   const facts = data.stats.slice(0, 4);
@@ -312,11 +320,28 @@ export default function AmbientaliaPageClient() {
   const images = (data.gallery.images ?? []).slice(0, 3);
   const towns = data.requirements[1] ?? "";
 
+  const activePlace = t.places.find((place) => place.href === activeShore) ?? t.places[0];
+  const activeIndex = Math.max(
+    0,
+    t.places.findIndex((place) => place.href === activePlace.href),
+  );
+  const activeEntry = getPlace(activePlace.href);
+  const activeContent = activeEntry ? (isEn ? activeEntry.en : activeEntry.es) : null;
+
+  const selectShore = (href: string, scroll = false) => {
+    setActiveShore(href);
+    if (scroll) {
+      document
+        .getElementById("orillas")
+        ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+  };
+
   return (
     <main className={display.variable} style={{ background: paper, color: ink, paddingTop: 129 }}>
       <div className="border-b border-black/5" style={{ background: "#fbfaf3" }}>
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <nav aria-label="Breadcrumb" className="text-xs tracking-wide text-black/45">
+          <nav aria-label="Breadcrumb" className="text-xs tracking-wide text-black/45 md:text-sm">
             <Link href="/" className="transition-colors hover:text-black/80">
               {t.home}
             </Link>
@@ -328,7 +353,7 @@ export default function AmbientaliaPageClient() {
             <span className="text-black/70">{data.title}</span>
           </nav>
           <span
-            className="rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em]"
+            className="rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] md:text-xs"
             style={{ background: `${primary}14`, color: primary }}
           >
             {t.current}
@@ -336,12 +361,17 @@ export default function AmbientaliaPageClient() {
         </div>
       </div>
 
-      <ProgramMap colors={data.colors} copy={mapCopy} english={isEn} />
+      <ProgramMap
+        colors={data.colors}
+        copy={mapCopy}
+        english={isEn}
+        onSelectSite={(href) => selectShore(href, true)}
+      />
 
       <section className="border-y border-black/5" style={{ background: "#fbfaf3" }}>
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-7 sm:flex-row sm:justify-between">
           <p
-            className="text-[11px] uppercase tracking-[0.22em] text-black/40"
+            className="text-[11px] uppercase tracking-[0.22em] text-black/40 md:text-xs"
             style={{ textAlign: "left" }}
           >
             {t.sponsorsLabel}
@@ -350,7 +380,7 @@ export default function AmbientaliaPageClient() {
             {data.sponsors.map((sponsor) => (
               <span
                 key={sponsor.name}
-                className="text-sm font-semibold tracking-[0.08em]"
+                className="text-sm font-semibold tracking-[0.08em] md:text-base"
                 style={{ color: `${ink}99` }}
               >
                 {sponsor.name}
@@ -371,7 +401,7 @@ export default function AmbientaliaPageClient() {
         />
         <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-20 md:grid-cols-[1.05fr_0.95fr] md:items-center md:py-28">
           <div>
-            <p className="mb-5 text-[11px] uppercase tracking-[0.26em]" style={{ color: secondary, textAlign: "left" }}>
+            <p className="mb-5 text-[11px] uppercase tracking-[0.26em] md:text-xs" style={{ color: secondary, textAlign: "left" }}>
               {t.wetlandKicker}
             </p>
             <h2
@@ -382,10 +412,10 @@ export default function AmbientaliaPageClient() {
               <br />
               <span style={{ fontStyle: "italic", color: primary }}>{t.wetlandTitleB}</span>
             </h2>
-            <p className="mt-7 max-w-lg text-base leading-relaxed text-black/70" style={{ textAlign: "left" }}>
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-black/70 md:text-lg" style={{ textAlign: "left" }}>
               {t.wetlandLead}
             </p>
-            <p className="mt-5 max-w-md border-l-2 pl-4 text-sm leading-relaxed text-black/55" style={{ borderColor: accent, textAlign: "left" }}>
+            <p className="mt-5 max-w-lg border-l-2 pl-4 text-sm leading-relaxed text-black/55 md:text-base" style={{ borderColor: accent, textAlign: "left" }}>
               {t.wetlandNote}
             </p>
           </div>
@@ -398,7 +428,7 @@ export default function AmbientaliaPageClient() {
                 >
                   {fact.value}
                 </p>
-                <p className="mt-2 text-xs uppercase tracking-[0.12em] text-black/45" style={{ textAlign: "left" }}>
+                <p className="mt-2 text-xs uppercase tracking-[0.12em] text-black/45 md:text-sm" style={{ textAlign: "left" }}>
                   {fact.label}
                 </p>
               </div>
@@ -418,7 +448,7 @@ export default function AmbientaliaPageClient() {
         />
         <div className="relative mx-auto max-w-6xl px-4 pb-24 pt-20 md:pb-32 md:pt-28">
           <div className="max-w-2xl">
-            <p className="mb-5 text-[11px] uppercase tracking-[0.26em]" style={{ color: accent, textAlign: "left" }}>
+            <p className="mb-5 text-[11px] uppercase tracking-[0.26em] md:text-xs" style={{ color: accent, textAlign: "left" }}>
               {t.journeyKicker}
             </p>
             <h2
@@ -428,7 +458,7 @@ export default function AmbientaliaPageClient() {
               {t.journeyTitleA}{" "}
               <span style={{ fontStyle: "italic", color: accent }}>{t.journeyTitleB}</span>
             </h2>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-white/65" style={{ textAlign: "left" }}>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg" style={{ textAlign: "left" }}>
               {t.journeyLead}
             </p>
           </div>
@@ -487,7 +517,7 @@ export default function AmbientaliaPageClient() {
                     >
                       <div className="flex items-baseline gap-4">
                         <span
-                          className="text-xs font-semibold tracking-[0.2em]"
+                          className="text-xs font-semibold tracking-[0.2em] md:text-sm"
                           style={{ color: accent }}
                         >
                           {String(index + 1).padStart(2, "0")}
@@ -499,11 +529,11 @@ export default function AmbientaliaPageClient() {
                           {stop.title}
                         </h3>
                       </div>
-                      <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/65" style={{ textAlign: "left" }}>
+                      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/65 md:text-base" style={{ textAlign: "left" }}>
                         {stop.body}
                       </p>
                       {detail && (
-                        <p className="mt-5 text-[10px] uppercase tracking-[0.16em] text-white/35" style={{ textAlign: "left" }}>
+                        <p className="mt-5 text-[10px] uppercase tracking-[0.16em] text-white/35 md:text-xs" style={{ textAlign: "left" }}>
                           {detail}
                         </p>
                       )}
@@ -516,65 +546,200 @@ export default function AmbientaliaPageClient() {
         </div>
       </section>
 
-      <section id="orillas" className="mx-auto max-w-6xl px-4 py-20 md:py-28">
-        <p className="mb-5 text-[11px] uppercase tracking-[0.26em]" style={{ color: secondary, textAlign: "left" }}>
-          {t.shoresKicker}
-        </p>
-        <h2
-          className="max-w-2xl text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.94]"
-          style={{ fontFamily: "var(--amb-display), Georgia, serif", fontWeight: 600, textAlign: "left" }}
-        >
-          {t.shoresTitleA}{" "}
-          <span style={{ fontStyle: "italic", color: primary }}>{t.shoresTitleB}</span>
-        </h2>
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-black/65" style={{ textAlign: "left" }}>
-          {t.shoresLead}
-        </p>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {t.places.map((place, index) => (
-            <motion.div
-              key={place.href}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.55, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      <section id="orillas" className="mx-auto max-w-6xl scroll-mt-36 px-4 py-20 md:py-28">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+          <div className="lg:sticky lg:top-36 lg:self-start">
+            <p className="mb-5 text-[11px] uppercase tracking-[0.26em] md:text-xs" style={{ color: secondary, textAlign: "left" }}>
+              {t.shoresKicker}
+            </p>
+            <h2
+              className="max-w-2xl text-[clamp(2.4rem,5.4vw,4.2rem)] leading-[0.94]"
+              style={{ fontFamily: "var(--amb-display), Georgia, serif", fontWeight: 600, textAlign: "left" }}
             >
-              <Link
-                href={place.href}
-                className="group flex h-full flex-col justify-between rounded-2xl border border-black/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#027353]/40 hover:shadow-[0_18px_40px_-24px_rgba(5,42,30,0.5)]"
-              >
-                <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em]" style={{ color: secondary, textAlign: "left" }}>
-                    {place.country}
-                  </p>
-                  <h3
-                    className="mt-3 text-2xl leading-tight"
-                    style={{ fontFamily: "var(--amb-display), Georgia, serif", fontWeight: 600, textAlign: "left" }}
+              {t.shoresTitleA}{" "}
+              <span style={{ fontStyle: "italic", color: primary }}>{t.shoresTitleB}</span>
+            </h2>
+
+            <div
+              role="tablist"
+              aria-label={t.shoresSelectLabel}
+              aria-orientation="vertical"
+              className="mt-9 flex flex-col gap-3 md:mt-11"
+            >
+              {t.places.map((place, index) => {
+                const selected = place.href === activePlace.href;
+                return (
+                  <button
+                    key={place.href}
+                    id={`orilla-tab-${index}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-controls="orilla-panel"
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => selectShore(place.href)}
+                    onKeyDown={(event) => {
+                      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+                      event.preventDefault();
+                      const dir = event.key === "ArrowDown" ? 1 : -1;
+                      const next = (index + dir + t.places.length) % t.places.length;
+                      selectShore(t.places[next].href);
+                      document.getElementById(`orilla-tab-${next}`)?.focus();
+                    }}
+                    className={`group w-full rounded-2xl border p-4 text-left transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#027353] md:p-5 ${
+                      selected
+                        ? "border-[#027353]/45 bg-white shadow-[0_18px_40px_-28px_rgba(5,42,30,0.55)]"
+                        : "border-black/10 bg-white/55 hover:-translate-y-0.5 hover:border-black/20 hover:bg-white"
+                    }`}
                   >
-                    {place.name}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-black/60" style={{ textAlign: "left" }}>
-                    {place.detail}
-                  </p>
-                </div>
-                <span
-                  className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] transition-transform duration-300 group-hover:translate-x-1"
-                  style={{ color: primary }}
-                >
-                  {t.shoresCta}
-                  <span aria-hidden="true">→</span>
-                </span>
-              </Link>
-            </motion.div>
-          ))}
+                    <span className="flex w-full items-center justify-between gap-4">
+                      <span className="min-w-0">
+                        <span
+                          className="block text-[10px] uppercase tracking-[0.2em] md:text-xs"
+                          style={{ color: secondary }}
+                        >
+                          {place.country}
+                        </span>
+                        <span
+                          className="mt-1 block text-xl leading-tight md:text-2xl"
+                          style={{ fontFamily: "var(--amb-display), Georgia, serif", fontWeight: 600 }}
+                        >
+                          {place.name}
+                        </span>
+                        <span className="mt-1.5 block text-sm leading-snug text-black/60 md:text-base">
+                          {place.detail}
+                        </span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`shrink-0 text-lg transition-all duration-300 ${
+                          selected
+                            ? "translate-x-0 opacity-100"
+                            : "-translate-x-1 opacity-35 group-hover:translate-x-0 group-hover:opacity-70"
+                        }`}
+                        style={{ color: primary }}
+                      >
+                        →
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            id="orilla-panel"
+            role="tabpanel"
+            aria-labelledby={`orilla-tab-${activeIndex}`}
+            className="min-w-0"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.article
+                key={activePlace.href}
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="rounded-3xl border border-black/10 bg-white p-6 shadow-[0_24px_60px_-42px_rgba(5,42,30,0.45)] md:p-10"
+              >
+                {activeContent && (
+                  <>
+                    <p
+                      className="text-[11px] uppercase tracking-[0.22em] md:text-xs"
+                      style={{ color: secondary, textAlign: "left" }}
+                    >
+                      {activePlace.country}
+                    </p>
+                    <h3
+                      className="mt-2 text-[clamp(2rem,3.4vw,2.9rem)] leading-[1] tracking-tight"
+                      style={{ fontFamily: "var(--amb-display), Georgia, serif", fontWeight: 600, textAlign: "left" }}
+                    >
+                      {activeContent.title}
+                    </h3>
+                    <p className="mt-3 text-sm text-black/50 md:text-base" style={{ textAlign: "left" }}>
+                      {activeContent.region} · {activeContent.coordinates}
+                    </p>
+                    <p className="mt-5 text-base leading-relaxed text-black/75 md:text-lg" style={{ textAlign: "left" }}>
+                      {activeContent.lead}
+                    </p>
+
+                    <dl className="mt-7 grid grid-cols-2 gap-3 md:mt-8 md:grid-cols-4">
+                      {activeContent.facts.map((fact) => (
+                        <div
+                          key={fact.label}
+                          className="rounded-2xl border border-black/10 px-4 py-3.5"
+                          style={{ background: "#fbfaf3" }}
+                        >
+                          <dt className="text-[10px] uppercase leading-snug tracking-[0.08em] text-black/45 md:text-[11px]">
+                            {fact.label}
+                          </dt>
+                          <dd
+                            className="mt-1.5 text-2xl leading-none md:text-[1.7rem]"
+                            style={{ fontFamily: "var(--amb-display), Georgia, serif", fontWeight: 600, color: primary }}
+                          >
+                            {fact.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+
+                    <div className="mt-8 space-y-7 md:mt-10 md:space-y-9">
+                      {activeContent.sections.map((section) => (
+                        <section key={section.title}>
+                          <h4
+                            className="text-xl leading-tight md:text-2xl"
+                            style={{ fontFamily: "var(--amb-display), Georgia, serif", fontWeight: 600, textAlign: "left" }}
+                          >
+                            {section.title}
+                          </h4>
+                          <div className="mt-2.5 space-y-2.5 md:space-y-3">
+                            {section.paragraphs.map((paragraph) => (
+                              <p key={paragraph} className="text-sm leading-relaxed text-black/65 md:text-base" style={{ textAlign: "left" }}>
+                                {paragraph}
+                              </p>
+                            ))}
+                          </div>
+                          {section.items && (
+                            <ul className="mt-3 space-y-2">
+                              {section.items.map((item) => (
+                                <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-black/65 md:text-base" style={{ textAlign: "left" }}>
+                                  <span
+                                    aria-hidden="true"
+                                    className="mt-2 h-1.5 w-1.5 flex-none rounded-full"
+                                    style={{ backgroundColor: accent }}
+                                  />
+                                  {item}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </section>
+                      ))}
+                    </div>
+
+                    <div className="mt-9 flex flex-wrap items-center gap-4 border-t border-black/10 pt-6">
+                      <Link
+                        href={activePlace.href}
+                        className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition-transform duration-300 hover:scale-[1.03] md:text-base"
+                        style={{ background: primary }}
+                      >
+                        {t.shoresCta}
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                    </div>
+                  </>
+                )}
+              </motion.article>
+            </AnimatePresence>
+          </div>
         </div>
       </section>
 
       <section id="participar" style={{ background: "#eef3e4" }}>
         <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 md:grid-cols-2 md:items-start md:py-28">
           <div>
-            <p className="mb-5 text-[11px] uppercase tracking-[0.26em]" style={{ color: secondary, textAlign: "left" }}>
+            <p className="mb-5 text-[11px] uppercase tracking-[0.26em] md:text-xs" style={{ color: secondary, textAlign: "left" }}>
               {t.whoKicker}
             </p>
             <h2
@@ -585,14 +750,14 @@ export default function AmbientaliaPageClient() {
               <br />
               <span style={{ fontStyle: "italic", color: primary }}>{t.whoTitleB}</span>
             </h2>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-black/70" style={{ textAlign: "left" }}>
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-black/70 md:text-lg" style={{ textAlign: "left" }}>
               {t.whoLead}
             </p>
             <div className="mt-7 flex flex-wrap gap-2">
               {t.whoFacts.map((fact) => (
                 <span
                   key={fact}
-                  className="rounded-full border px-3.5 py-1.5 text-xs font-medium"
+                  className="rounded-full border px-3.5 py-1.5 text-xs font-medium md:text-sm"
                   style={{ borderColor: `${primary}33`, color: ink, background: "#ffffffb3" }}
                 >
                   {fact}
@@ -600,20 +765,20 @@ export default function AmbientaliaPageClient() {
               ))}
             </div>
             <p
-              className="mt-7 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold"
+              className="mt-7 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold md:text-sm"
               style={{ background: `${ink}0f`, color: `${ink}aa` }}
             >
               {data.enrollmentInfo.availablePeriod || t.enrollmentNote}
             </p>
           </div>
           <div className="rounded-2xl border border-black/10 bg-white/80 p-7">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-black/40" style={{ textAlign: "left" }}>
+            <p className="text-[10px] uppercase tracking-[0.2em] text-black/40 md:text-xs" style={{ textAlign: "left" }}>
               {t.whoPlacesLabel}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-black/65" style={{ textAlign: "left" }}>
+            <p className="mt-3 text-sm leading-relaxed text-black/65 md:text-base" style={{ textAlign: "left" }}>
               {towns}
             </p>
-            <p className="mt-6 border-t border-black/10 pt-5 text-sm leading-relaxed text-black/55" style={{ textAlign: "left" }}>
+            <p className="mt-6 border-t border-black/10 pt-5 text-sm leading-relaxed text-black/55 md:text-base" style={{ textAlign: "left" }}>
               {data.enrollmentInfo.description}
             </p>
           </div>
@@ -621,7 +786,7 @@ export default function AmbientaliaPageClient() {
       </section>
 
       <section id="proyectos" className="mx-auto max-w-6xl px-4 py-20 md:py-28">
-        <p className="mb-5 text-[11px] uppercase tracking-[0.26em]" style={{ color: secondary, textAlign: "left" }}>
+        <p className="mb-5 text-[11px] uppercase tracking-[0.26em] md:text-xs" style={{ color: secondary, textAlign: "left" }}>
           {t.legacyKicker}
         </p>
         <h2
@@ -631,7 +796,7 @@ export default function AmbientaliaPageClient() {
           {t.legacyTitleA}{" "}
           <span style={{ fontStyle: "italic", color: primary }}>{t.legacyTitleB}</span>
         </h2>
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-black/65" style={{ textAlign: "left" }}>
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-black/65 md:text-lg" style={{ textAlign: "left" }}>
           {t.legacyLead}
         </p>
 
@@ -657,7 +822,7 @@ export default function AmbientaliaPageClient() {
               >
                 {story.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-black/65" style={{ textAlign: "left" }}>
+              <p className="mt-3 text-sm leading-relaxed text-black/65 md:text-base" style={{ textAlign: "left" }}>
                 {story.description}
               </p>
             </motion.article>
@@ -667,7 +832,7 @@ export default function AmbientaliaPageClient() {
 
       <section id="galeria" style={{ background: "#f2efe2" }}>
         <div className="mx-auto max-w-6xl px-4 py-20 md:py-24">
-          <p className="mb-8 text-[11px] uppercase tracking-[0.26em]" style={{ color: secondary, textAlign: "left" }}>
+          <p className="mb-8 text-[11px] uppercase tracking-[0.26em] md:text-xs" style={{ color: secondary, textAlign: "left" }}>
             {t.galleryKicker}
           </p>
           <div className="grid gap-6 sm:grid-cols-3">
@@ -702,7 +867,7 @@ export default function AmbientaliaPageClient() {
       </section>
 
       <section id="blog" className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-        <p className="mb-6 text-[11px] uppercase tracking-[0.26em]" style={{ color: secondary, textAlign: "left" }}>
+        <p className="mb-6 text-[11px] uppercase tracking-[0.26em] md:text-xs" style={{ color: secondary, textAlign: "left" }}>
           {t.blogKicker}
         </p>
         <div className="divide-y divide-black/10 border-y border-black/10">
@@ -714,12 +879,12 @@ export default function AmbientaliaPageClient() {
               rel="noopener noreferrer"
               className="group flex items-center justify-between gap-6 py-5 transition-colors hover:text-[#027353]"
             >
-              <span className="text-base leading-snug md:text-lg" style={{ textAlign: "left" }}>
+              <span className="text-base leading-snug md:text-xl" style={{ textAlign: "left" }}>
                 {post.title}
               </span>
               <span
                 aria-hidden="true"
-                className="shrink-0 text-sm transition-transform duration-300 group-hover:translate-x-1"
+                className="shrink-0 text-sm transition-transform duration-300 group-hover:translate-x-1 md:text-base"
                 style={{ color: primary }}
               >
                 ↗
@@ -730,26 +895,26 @@ export default function AmbientaliaPageClient() {
       </section>
 
       <section id="preguntas" className="mx-auto max-w-3xl px-4 pb-20 md:pb-28">
-        <p className="mb-6 text-[11px] uppercase tracking-[0.26em]" style={{ color: secondary, textAlign: "left" }}>
+        <p className="mb-6 text-[11px] uppercase tracking-[0.26em] md:text-xs" style={{ color: secondary, textAlign: "left" }}>
           {t.faqKicker}
         </p>
         <div className="divide-y divide-black/10 border-t border-black/10">
           {data.faqs.map((faq) => (
             <details key={faq.question} className="group py-4">
               <summary
-                className="flex cursor-pointer list-none items-start justify-between gap-6 text-base font-medium leading-snug"
+                className="flex cursor-pointer list-none items-start justify-between gap-6 text-base font-medium leading-snug md:text-lg"
                 style={{ textAlign: "left" }}
               >
                 <span>{faq.question}</span>
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 shrink-0 text-lg leading-none transition-transform duration-300 group-open:rotate-45"
+                  className="mt-0.5 shrink-0 text-lg leading-none transition-transform duration-300 group-open:rotate-45 md:text-xl"
                   style={{ color: primary }}
                 >
                   +
                 </span>
               </summary>
-              <p className="mt-3 pr-8 text-sm leading-relaxed text-black/65" style={{ textAlign: "left" }}>
+              <p className="mt-3 pr-8 text-sm leading-relaxed text-black/65 md:text-base" style={{ textAlign: "left" }}>
                 {faq.answer}
               </p>
             </details>
@@ -766,13 +931,13 @@ export default function AmbientaliaPageClient() {
             >
               {t.ctaTitle}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-white/65" style={{ textAlign: "left" }}>
+            <p className="mt-4 text-base leading-relaxed text-white/65 md:text-lg" style={{ textAlign: "left" }}>
               {t.ctaBody}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/contactanos"
-                className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold transition-transform duration-300 hover:scale-[1.03] md:text-base"
                 style={{ background: accent, color: ink }}
               >
                 {t.ctaButton}
@@ -780,7 +945,7 @@ export default function AmbientaliaPageClient() {
               </Link>
               <Link
                 href="/programas"
-                className="text-sm font-medium text-white/60 underline-offset-4 transition-colors hover:text-white hover:underline"
+                className="text-sm font-medium text-white/60 underline-offset-4 transition-colors hover:text-white hover:underline md:text-base"
               >
                 {t.backToPrograms}
               </Link>
