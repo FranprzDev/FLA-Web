@@ -17,7 +17,10 @@ export default function CurrentPrograms() {
     slug: program.slug,
     logo: getProgramLogoSrc(program.slug),
     logoSize: getProgramLogoSizeClass(program.slug),
-    href: `/programas/${program.slug}`,
+    href:
+      program.slug === "ambientalia" && locale === "en"
+        ? "/en/programs/ambientalia"
+        : `/programas/${program.slug}`,
     description: program.shortDescription,
     colors: program.colors
   }))

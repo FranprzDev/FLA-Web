@@ -1,9 +1,30 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
+
+// Páginas de Experiencia Ambientalia con URL propia en español e inglés.
+const LOCALIZED_AMBIENTALIA_PATHS: Record<string, Record<'es' | 'en', string>> = {
+    '/programas/ambientalia': {
+        es: '/programas/ambientalia',
+        en: '/en/programs/ambientalia',
+    },
+    '/en/programs/ambientalia': {
+        es: '/programas/ambientalia',
+        en: '/en/programs/ambientalia',
+    },
+    '/programas/ambientalia/lagos-salados': {
+        es: '/programas/ambientalia/lagos-salados',
+        en: '/en/programs/ambientalia/saline-lakes',
+    },
+    '/en/programs/ambientalia/saline-lakes': {
+        es: '/programas/ambientalia/lagos-salados',
+        en: '/en/programs/ambientalia/saline-lakes',
+    },
+};
 
 const flags = {
     es: (
@@ -30,6 +51,8 @@ const flags = {
 
 export default function LanguageSwitcher() {
     const { i18n } = useTranslation();
+    const pathname = usePathname();
+    const router = useRouter();
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -40,6 +63,12 @@ export default function LanguageSwitcher() {
     const changeLanguage = (lng: 'es' | 'en') => {
         i18n.changeLanguage(lng);
         setIsOpen(false);
+
+        const normalized = (pathname || '').replace(/\/+$/, '') || '/';
+        const localized = LOCALIZED_AMBIENTALIA_PATHS[normalized];
+        if (localized && localized[lng] !== normalized) {
+            router.push(localized[lng]);
+        }
     };
 
     useEffect(() => {

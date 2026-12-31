@@ -1,0 +1,1114 @@
+/* Experiencia Ambientalia — estilos de las páginas Ansenuza y Lagos salados */
+
+.amb-experience {
+  --amb-green: #006a57;
+  --amb-green-mid: #559833;
+  --amb-green-light: #add07e;
+  --amb-green-pale: #eef5e6;
+  --amb-green-paler: #f4f8f0;
+  --amb-turq: #44adb7;
+  --amb-sky: #8fd3d8;
+  --amb-sky-tape: #7cc7ce;
+  --amb-sky-soft: #e3f1f1;
+  --amb-yellow: #ffcc26;
+  --amb-ink: #24312d;
+  font-family: var(--font-arimo), 'Helvetica Neue', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--amb-ink);
+  background: #fff;
+  overflow-x: clip;
+}
+
+.amb-experience p,
+.amb-experience li,
+.amb-experience blockquote,
+.amb-experience dd {
+  text-align: left;
+  text-justify: none;
+  hyphens: none;
+}
+
+.amb-experience .amb-center,
+.amb-experience .amb-center p,
+.amb-experience .amb-center li {
+  text-align: center;
+}
+
+.amb-container {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .amb-container {
+    padding-inline: 24px;
+  }
+}
+
+.amb-title {
+  font-family: var(--font-fla), 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-synthesis-weight: none;
+  color: var(--amb-ink);
+  margin: 0;
+}
+
+.amb-display {
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-weight: 400;
+}
+
+.amb-title--light {
+  color: #fff;
+}
+
+.amb-cover-title {
+  font-size: 40px;
+  line-height: 0.98;
+}
+
+@media (min-width: 768px) {
+  .amb-cover-title {
+    font-size: 64px;
+  }
+}
+
+.amb-section-title {
+  font-size: 40px;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .amb-section-title {
+    font-size: 60px;
+  }
+}
+
+.amb-prose {
+  font-size: 18px;
+  line-height: 1.65;
+  max-width: 70ch;
+  margin: 0;
+}
+
+.amb-prose + .amb-prose {
+  margin-top: 1em;
+}
+
+.amb-lead {
+  font-size: 21px;
+  line-height: 1.3;
+  max-width: 62ch;
+  margin: 0;
+}
+
+.amb-stroke {
+  display: block;
+  width: 86px;
+  height: 10px;
+  margin-top: 12px;
+}
+
+.amb-center .amb-stroke {
+  margin-inline: auto;
+}
+
+/* Botones */
+.amb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 10px 28px;
+  border-radius: 9999px;
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 20px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.amb-btn-primary {
+  background: var(--amb-green);
+  color: #fff;
+  border: 2px solid var(--amb-green);
+}
+
+.amb-btn-primary:hover {
+  background: #005445;
+  border-color: #005445;
+  transform: translateY(-2px);
+}
+
+.amb-btn-secondary {
+  background: #fff;
+  color: var(--amb-green);
+  border: 2px solid var(--amb-green);
+}
+
+.amb-btn-secondary:hover {
+  background: var(--amb-green-pale);
+  transform: translateY(-2px);
+}
+
+.amb-btn:focus-visible {
+  outline: 3px solid var(--amb-yellow);
+  outline-offset: 2px;
+}
+
+.amb-link {
+  color: var(--amb-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.amb-link:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* Selector de página (G1) */
+.amb-selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--amb-green-pale);
+}
+
+.amb-selector a,
+.amb-selector span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 18px;
+  border-radius: 9999px;
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--amb-green);
+  white-space: nowrap;
+}
+
+.amb-selector .is-active {
+  background: var(--amb-green);
+  color: #fff;
+}
+
+.amb-selector a:hover {
+  background: rgba(0, 106, 87, 0.12);
+}
+
+.amb-selector a:focus-visible {
+  outline: 3px solid var(--amb-yellow);
+  outline-offset: 2px;
+}
+
+/* Logos de organizadores (G4–G6) */
+.amb-organizers {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  border-top: 1px solid rgba(0, 106, 87, 0.16);
+  padding-top: 20px;
+  margin-top: 30px;
+  background: #fff;
+}
+
+.amb-organizers-label {
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.1;
+  color: var(--amb-ink);
+  white-space: nowrap;
+  margin: 0;
+}
+
+.amb-organizers-logos {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.amb-organizer-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  text-decoration: none;
+  color: var(--amb-green);
+}
+
+.amb-organizer-link img {
+  height: 100%;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+}
+
+.amb-organizer-link:focus-visible {
+  outline: 3px solid var(--amb-yellow);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.amb-wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 8px;
+  border: 1.5px solid rgba(0, 106, 87, 0.35);
+  border-radius: 5px;
+  color: var(--amb-green);
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.amb-wordmark--manomet {
+  width: 98px;
+}
+
+.amb-wordmark--network {
+  width: 60px;
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .amb-organizers {
+    gap: 20px;
+    padding-top: 24px;
+    margin-top: 36px;
+  }
+
+  .amb-organizers-label {
+    font-size: 18px;
+  }
+
+  .amb-organizers-logos {
+    gap: 24px;
+  }
+
+  .amb-organizer-link {
+    height: 70px;
+  }
+
+  .amb-organizer-link img {
+    max-width: 230px;
+  }
+
+  .amb-wordmark {
+    height: 70px;
+    padding: 0 14px;
+    font-size: 16px;
+  }
+
+  .amb-wordmark--manomet {
+    width: 165px;
+  }
+
+  .amb-wordmark--network {
+    width: 92px;
+    font-size: 20px;
+  }
+}
+
+/* Placeholders de fotos */
+.amb-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #dce9e2;
+  color: var(--amb-green);
+  overflow: hidden;
+}
+
+.amb-placeholder svg {
+  width: 24%;
+  max-width: 96px;
+  height: auto;
+  opacity: 0.32;
+}
+
+.amb-placeholder--cover svg {
+  max-width: 132px;
+}
+
+/* Portada */
+.amb-cover-media {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  background: #dce9e2;
+}
+
+@media (min-width: 768px) {
+  .amb-cover-media {
+    height: 460px;
+  }
+}
+
+.amb-cover-caption {
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.25;
+  padding-top: 10px;
+  padding-bottom: 18px;
+  color: var(--amb-ink);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .amb-cover-caption {
+    font-size: 18px;
+    padding-bottom: 24px;
+  }
+}
+
+.amb-hero-logo {
+  height: auto;
+  width: 150px;
+}
+
+@media (min-width: 768px) {
+  .amb-hero-logo {
+    width: 220px;
+  }
+}
+
+.amb-h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 0;
+  font-family: inherit;
+  font-weight: 400;
+}
+
+/* Polaroid / instantánea */
+.amb-polaroid {
+  position: relative;
+  margin: 0;
+  background: #fff;
+  padding: 12px 12px 0;
+  border-radius: 2px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  transform: rotate(var(--amb-tilt, 0deg));
+}
+
+.amb-polaroid-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #dce9e2;
+}
+
+.amb-polaroid-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.amb-polaroid figcaption {
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.2;
+  color: var(--amb-ink);
+  padding: 12px 4px 14px;
+  margin: 0;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .amb-polaroid figcaption {
+    font-size: 18px;
+  }
+}
+
+.amb-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 84px;
+  height: 21px;
+  transform: translateX(-50%) rotate(-2deg);
+  opacity: 0.92;
+  z-index: 2;
+}
+
+/* Carruseles manuales */
+.amb-carousel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.amb-carousel-arrows {
+  display: flex;
+  gap: 10px;
+  flex: 0 0 auto;
+  padding-bottom: 4px;
+}
+
+.amb-carousel-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 9999px;
+  border: 2px solid var(--amb-green);
+  background: #fff;
+  color: var(--amb-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.amb-carousel-btn:hover:not(:disabled) {
+  background: var(--amb-green-pale);
+}
+
+.amb-carousel-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.amb-carousel-btn:focus-visible {
+  outline: 3px solid var(--amb-yellow);
+  outline-offset: 2px;
+}
+
+.amb-carousel--dark .amb-carousel-btn {
+  border-color: #fff;
+  color: #fff;
+  background: transparent;
+}
+
+.amb-carousel--dark .amb-carousel-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.amb-carousel-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  padding: 12px 2px 22px;
+  margin: 6px -2px -10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.amb-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.amb-carousel-track > * {
+  flex: 0 0 78%;
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .amb-carousel-track {
+    gap: 24px;
+  }
+
+  .amb-carousel-track > * {
+    flex-basis: 30%;
+  }
+}
+
+/* Tarjetas de actividades (A4) */
+.amb-activity-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  background: #fff;
+  padding: 30px 22px 24px;
+  border-radius: 2px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+  transform: rotate(var(--amb-tilt, 0deg));
+}
+
+.amb-activity-card .amb-tape {
+  width: 78px;
+  height: 20px;
+  top: -11px;
+}
+
+.amb-activity-title {
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 23px;
+  line-height: 1.1;
+  font-weight: 400;
+  color: var(--amb-green);
+  margin: 0;
+}
+
+.amb-activity-body {
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* A3 números quietos */
+.amb-stat {
+  border-top: 3px solid var(--amb-green-light);
+  padding-top: 16px;
+}
+
+.amb-stat-value {
+  font-family: var(--font-fla), 'Helvetica Neue', Arial, sans-serif;
+  font-size: 58px;
+  line-height: 0.9;
+  color: var(--amb-green);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .amb-stat-value {
+    font-size: 72px;
+  }
+}
+
+.amb-stat-label {
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--amb-ink);
+  margin: 10px 0 0;
+}
+
+/* A5 localidades */
+.amb-town-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  padding: 5px 8px;
+  margin-left: -8px;
+  border-radius: 6px;
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--amb-ink);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .amb-town-btn {
+    font-size: 18px;
+  }
+}
+
+.amb-town-btn:hover,
+.amb-town-btn:focus-visible,
+.amb-town-btn[data-active="true"] {
+  background: var(--amb-yellow);
+  color: var(--amb-ink);
+}
+
+.amb-town-btn:focus-visible {
+  outline: 2px solid var(--amb-green);
+  outline-offset: 1px;
+}
+
+/* Filtros y tarjetas de proyectos (A6) */
+.amb-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.amb-filter-btn {
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.amb-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.amb-filter-btn[aria-pressed="true"] {
+  background: var(--amb-yellow);
+  border-color: var(--amb-yellow);
+  color: var(--amb-ink);
+}
+
+.amb-filter-btn:focus-visible {
+  outline: 3px solid var(--amb-yellow);
+  outline-offset: 2px;
+}
+
+.amb-project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  color: var(--amb-ink);
+}
+
+.amb-project-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #dce9e2;
+}
+
+.amb-project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.amb-project-star {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.amb-project-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  padding: 20px 20px 24px;
+}
+
+.amb-tag {
+  align-self: flex-start;
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  padding: 6px 10px;
+  color: var(--amb-ink);
+  border-radius: 4px;
+}
+
+.amb-project-name {
+  font-size: 28px;
+  line-height: 1.02;
+}
+
+@media (min-width: 768px) {
+  .amb-project-name {
+    font-size: 34px;
+  }
+}
+
+.amb-project-meta {
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.15;
+  color: rgba(36, 49, 45, 0.72);
+  margin: 0;
+}
+
+.amb-project-desc {
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* A7 acordeón */
+.amb-faq {
+  border-top: 1px solid rgba(0, 106, 87, 0.18);
+  margin-top: 28px;
+}
+
+.amb-faq-item {
+  border-bottom: 1px solid rgba(0, 106, 87, 0.18);
+}
+
+.amb-faq-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 20px 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--amb-ink);
+}
+
+.amb-faq-trigger:hover {
+  color: var(--amb-green);
+}
+
+.amb-faq-trigger:focus-visible {
+  outline: 3px solid var(--amb-yellow);
+  outline-offset: 2px;
+}
+
+.amb-faq-icon {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--amb-green);
+}
+
+.amb-faq-panel {
+  padding: 0 0 22px;
+  max-width: 70ch;
+}
+
+/* Tarjetas de enlace entre páginas (A8 / L7) */
+.amb-cross-card {
+  background: var(--amb-sky-soft);
+  border-radius: 24px;
+  padding: 32px 24px;
+}
+
+@media (min-width: 768px) {
+  .amb-cross-card {
+    padding: 44px 48px;
+  }
+}
+
+/* A9 / L8 — Apoyar */
+.amb-support {
+  background: var(--amb-green-pale);
+  padding: 64px 0;
+}
+
+@media (min-width: 768px) {
+  .amb-support {
+    padding: 88px 0;
+  }
+}
+
+.amb-support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.amb-support-below {
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.25;
+  margin: 22px 0 0;
+}
+
+@media (min-width: 768px) {
+  .amb-support-below {
+    font-size: 18px;
+  }
+}
+
+/* Mapas (Leaflet) */
+.amb-map-wrap {
+  position: relative;
+  width: 100%;
+  background: #e9e7e2;
+  overflow: hidden;
+}
+
+.amb-map {
+  width: 100%;
+  height: 360px;
+  background: #e9e7e2;
+}
+
+@media (min-width: 768px) {
+  .amb-map {
+    height: 480px;
+  }
+}
+
+.amb-map-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 360px;
+  background: #dce9e2;
+}
+
+@media (min-width: 768px) {
+  .amb-map-loading {
+    height: 480px;
+  }
+}
+
+.amb-map-controls {
+  position: absolute;
+  top: 12px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.amb-map-controls--left {
+  left: 12px;
+  align-items: flex-start;
+}
+
+.amb-map-controls--right {
+  right: 12px;
+  align-items: flex-end;
+}
+
+.amb-map-zoom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 1.5px solid rgba(0, 106, 87, 0.35);
+  color: var(--amb-green);
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.amb-map-zoom:hover {
+  background: var(--amb-green-pale);
+}
+
+.amb-map-all {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 1.5px solid rgba(0, 106, 87, 0.35);
+  color: var(--amb-green);
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.amb-map-all:hover {
+  background: var(--amb-green-pale);
+}
+
+.amb-map-zoom:focus-visible,
+.amb-map-all:focus-visible {
+  outline: 3px solid var(--amb-yellow);
+  outline-offset: 2px;
+}
+
+.amb-experience .leaflet-container {
+  font-family: var(--font-arimo), Arial, sans-serif;
+  background: #e9e7e2;
+}
+
+.amb-experience .leaflet-control-attribution {
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #24312d;
+}
+
+.amb-experience .leaflet-control-attribution a {
+  color: #006a57;
+}
+
+.amb-map-wrap .leaflet-interactive {
+  cursor: pointer;
+}
+
+.amb-map-wrap .leaflet-interactive:focus {
+  outline: 2px solid #006a57;
+  outline-offset: 3px;
+}
+
+.amb-map-tooltip {
+  background: #fff !important;
+  color: #24312d !important;
+  border: 1.5px solid #006a57 !important;
+  border-radius: 4px !important;
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.1 !important;
+  padding: 3px 8px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15) !important;
+}
+
+.amb-map-tooltip::before {
+  display: none !important;
+}
+
+.amb-lake-label {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 2px !important;
+  color: #006a57 !important;
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap;
+  text-shadow: 0 0 3px #fff, 0 0 6px #fff, 0 0 9px rgba(255, 255, 255, 0.95);
+}
+
+.amb-lake-label::before {
+  display: none !important;
+}
+
+/* Ficha de lago (L4.4) */
+.amb-lake-card {
+  background: #fff;
+  border: 1px solid rgba(0, 106, 87, 0.15);
+}
+
+.amb-lake-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #dce9e2;
+}
+
+.amb-lake-name {
+  font-size: 34px;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .amb-lake-name {
+    font-size: 42px;
+  }
+}
+
+.amb-lake-coord {
+  border-left: 3px solid var(--amb-turq);
+  padding-left: 14px;
+  margin-top: 20px;
+}
+
+.amb-lake-coord-label {
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.1;
+  color: var(--amb-green);
+  margin: 0;
+}
+
+.amb-lake-coord-org {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 4px 0 0;
+}
+
+/* Frase destacada (L5.8) */
+.amb-block-title {
+  font-size: 28px;
+  line-height: 1.02;
+}
+
+@media (min-width: 768px) {
+  .amb-block-title {
+    font-size: 34px;
+  }
+}
+
+.amb-quote-band {
+  background: var(--amb-sky-soft);
+  padding: 56px 0;
+}
+
+@media (min-width: 768px) {
+  .amb-quote-band {
+    padding: 76px 0;
+  }
+}
+
+.amb-quote {
+  font-family: var(--font-fla), 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.05;
+  margin: 0;
+  color: var(--amb-ink);
+}
+
+@media (min-width: 768px) {
+  .amb-quote {
+    font-size: 50px;
+  }
+}
+
+.amb-quote-by {
+  font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.2;
+  margin: 18px 0 0;
+  color: var(--amb-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amb-experience *,
+  .amb-experience *::before,
+  .amb-experience *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .amb-polaroid,
+  .amb-activity-card {
+    transform: none !important;
+  }
+
+  .amb-btn:hover {
+    transform: none !important;
+  }
+}

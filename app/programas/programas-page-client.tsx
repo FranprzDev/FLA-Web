@@ -12,6 +12,10 @@ export default function ProgramasPage() {
   const locale = (t("language.label") === "Language" ? "en" : "es") as "es" | "en";
   const activePrograms = useMemo(() => getActivePrograms(locale), [locale]);
   const historicalPrograms = useMemo(() => getHistoricalPrograms(locale), [locale]);
+  const programHref = (slug: string) =>
+    slug === "ambientalia" && locale === "en"
+      ? "/en/programs/ambientalia"
+      : `/programas/${slug}`;
 
   return (
     <main className="min-h-screen bg-white overflow-x-hidden pt-[108px] sm:pt-[120px]">
@@ -48,7 +52,7 @@ export default function ProgramasPage() {
                 {activePrograms.map((program) => (
                   <Link
                     key={program.slug}
-                    href={`/programas/${program.slug}`}
+                    href={programHref(program.slug)}
                     className="group w-full max-w-xs"
                   >
                     <div className="flex flex-col items-center transition-all duration-300">
@@ -113,7 +117,7 @@ export default function ProgramasPage() {
                 {historicalPrograms.map((program) => (
                   <Link
                     key={program.slug}
-                    href={`/programas/${program.slug}`}
+                    href={programHref(program.slug)}
                     className="group w-full max-w-sm"
                   >
                     <div className="flex flex-col items-center transition-all duration-300">

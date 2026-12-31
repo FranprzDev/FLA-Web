@@ -1,6 +1,6 @@
 ﻿import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Arimo, Contrail_One, Inter } from "next/font/google"
 import localFont from "next/font/local"
 import "./tailwind.css"
 import "./globals.css"
@@ -12,6 +12,17 @@ import I18nProvider from "@/components/I18nProvider"
 import SkipLink from "@/components/SkipLink"
 
 const inter = Inter({ subsets: ["latin"] })
+const contrail = Contrail_One({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-contrail",
+  display: "swap",
+})
+const arimo = Arimo({
+  subsets: ["latin"],
+  variable: "--font-arimo",
+  display: "swap",
+})
 // FLA (Saridona) es muy condensada: size-adjust la agranda de forma pareja para que los títulos
 // tengan el peso visual que tenían con la fuente anterior, sin tocar cada clase de tamaño.
 const fla = localFont({
@@ -63,7 +74,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       </head>
-      <body className={`${inter.className} ${fla.variable} overflow-x-clip`}>
+      <body className={`${inter.className} ${fla.variable} ${contrail.variable} ${arimo.variable} overflow-x-clip`}>
         <I18nProvider>
           <AccessibilityProvider>
             <SkipLink />
