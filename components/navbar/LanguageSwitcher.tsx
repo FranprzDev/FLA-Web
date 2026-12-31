@@ -49,7 +49,7 @@ const flags = {
     )
 };
 
-export default function LanguageSwitcher() {
+export default function LanguageSwitcher({ accent = "default" }: { accent?: "default" | "ambientalia" }) {
     const { i18n } = useTranslation();
     const pathname = usePathname();
     const router = useRouter();
@@ -57,6 +57,11 @@ export default function LanguageSwitcher() {
     const dropdownRef = useRef<HTMLDivElement>(null);
 
     const currentLanguage = i18n.language?.split('-')[0] || 'es';
+
+    const activeItem =
+        accent === "ambientalia"
+            ? "bg-[#006a57]/10 text-[#006a57] font-semibold"
+            : "bg-[#bc2222]/10 text-[#bc2222] font-semibold";
 
     const toggleDropdown = () => setIsOpen(!isOpen);
 
@@ -111,7 +116,7 @@ export default function LanguageSwitcher() {
                         <div className="py-1">
                             <button
                                 onClick={() => changeLanguage('es')}
-                                className={`flex items-center space-x-3 w-full px-4 py-3 text-sm transition-colors ${currentLanguage === 'es' ? 'bg-[#bc2222]/10 text-[#bc2222] font-semibold' : 'text-gray-700 hover:bg-gray-100'
+                                className={`flex items-center space-x-3 w-full px-4 py-3 text-sm transition-colors ${currentLanguage === 'es' ? activeItem : 'text-gray-700 hover:bg-gray-100'
                                     }`}
                             >
                                 {flags.es}
@@ -119,7 +124,7 @@ export default function LanguageSwitcher() {
                             </button>
                             <button
                                 onClick={() => changeLanguage('en')}
-                                className={`flex items-center space-x-3 w-full px-4 py-3 text-sm transition-colors ${currentLanguage === 'en' ? 'bg-[#bc2222]/10 text-[#bc2222] font-semibold' : 'text-gray-700 hover:bg-gray-100'
+                                className={`flex items-center space-x-3 w-full px-4 py-3 text-sm transition-colors ${currentLanguage === 'en' ? activeItem : 'text-gray-700 hover:bg-gray-100'
                                     }`}
                             >
                                 {flags.en}

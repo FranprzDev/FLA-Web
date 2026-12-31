@@ -7,10 +7,12 @@ import {
   SALINE_LAKES_COPY,
   type AmbientaliaLocale,
 } from "@/lib/data/ambientalia-content";
+import type { AmbientaliaArtVariant } from "./AmbientaliaArt";
 import LakesExplorer from "./LakesExplorer";
 import ManualCarousel from "./ManualCarousel";
 import {
   AmbientaliaMedia,
+  CrossCardDeco,
   Organizers,
   PageSelector,
   Polaroid,
@@ -24,6 +26,14 @@ const PHOTO_TAPE = ["#add07e", "#7cc7ce", "#ffcc26", "#8fd3d8", "#add07e"];
 const PHOTO_TILT = [-1.6, 1.3, -1.1, 1.5, -1.4];
 const BLOCK_TAPE = ["#7cc7ce", "#add07e"];
 const BLOCK_TILT = [-1.4, 1.4];
+const PHOTO_ART: AmbientaliaArtVariant[] = [
+  "birdwatch",
+  "lake-mono-lake",
+  "community-ansenuza",
+  "community-mono",
+  "forest-walk",
+];
+const BLOCK_ART: AmbientaliaArtVariant[] = ["community-pozuelos", "boat-mar-chiquita"];
 
 export default function SalineLakesPage({ locale }: { locale: AmbientaliaLocale }) {
   useRouteLocale(locale);
@@ -36,7 +46,7 @@ export default function SalineLakesPage({ locale }: { locale: AmbientaliaLocale 
       {/* L1 + L2 — Portada */}
       <section>
         <div className="amb-cover-media">
-          <AmbientaliaMedia alt={copy.coverCaption} cover priority />
+          <AmbientaliaMedia alt={copy.coverCaption} cover priority art="cover-lakes" />
         </div>
         <div className="amb-container">
           <p className="amb-cover-caption">{copy.coverCaption}</p>
@@ -100,6 +110,7 @@ export default function SalineLakesPage({ locale }: { locale: AmbientaliaLocale 
               caption={copy.phalarope.caption}
               tapeColor="#ffcc26"
               tilt={1.5}
+              art="phalarope"
             />
           </div>
         </div>
@@ -132,6 +143,7 @@ export default function SalineLakesPage({ locale }: { locale: AmbientaliaLocale 
                     caption={block.caption}
                     tapeColor={BLOCK_TAPE[index % BLOCK_TAPE.length]}
                     tilt={BLOCK_TILT[index % BLOCK_TILT.length]}
+                    art={BLOCK_ART[index % BLOCK_ART.length]}
                   />
                 </div>
                 <div className="mt-8">
@@ -172,6 +184,7 @@ export default function SalineLakesPage({ locale }: { locale: AmbientaliaLocale 
                 caption={caption}
                 tapeColor={PHOTO_TAPE[index % PHOTO_TAPE.length]}
                 tilt={PHOTO_TILT[index % PHOTO_TILT.length]}
+                art={PHOTO_ART[index % PHOTO_ART.length]}
               />
             ))}
           </ManualCarousel>
@@ -182,6 +195,7 @@ export default function SalineLakesPage({ locale }: { locale: AmbientaliaLocale 
       <section>
         <div className="amb-container pb-12 md:pb-16">
           <div className="amb-cross-card flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+            <CrossCardDeco />
             <div className="max-w-[62ch]">
               <SectionHeading tone="turquoise">{copy.whereItBegan.title}</SectionHeading>
               <div className="mt-5">

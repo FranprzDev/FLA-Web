@@ -68,6 +68,8 @@ export default function TownsMap({
       );
 
     // Tiles claros de Esri (sin API key) con atribución visible.
+    // Solo el mapa base: la capa de referencia agrega nombres de ciudades y
+    // recuadros blancos que ensucian los puntos del programa.
     L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
       {
@@ -76,10 +78,6 @@ export default function TownsMap({
           "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community",
       },
     ).addTo(map);
-    L.tileLayer(
-      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
-      { maxZoom: 16 },
-    ).addTo(map);
 
     const markers = markersRef.current;
     markers.clear();
@@ -87,7 +85,7 @@ export default function TownsMap({
     for (const town of AMBIENTALIA_TOWNS) {
       const marker = L.circleMarker([town.lat, town.lng], {
         radius: 7,
-        weight: 1.5,
+        weight: 2.5,
         color: "#ffffff",
         fillColor: TOWN_FILL,
         fillOpacity: 1,
@@ -95,8 +93,7 @@ export default function TownsMap({
       });
 
       marker.bindTooltip(town.name, {
-        direction: "right",
-        offset: L.point(9, 0),
+        direction: "auto",
         opacity: 1,
         className: "amb-map-tooltip",
         interactive: false,
@@ -142,7 +139,16 @@ export default function TownsMap({
     );
 
     const fitAll = () => {
-      map.fitBounds(bounds, { padding: [28, 28], maxZoom: 9 });
+      // Los controles van en fila arriba a la izquierda: se deja aire arriba
+      // para que ningún punto quede debajo de los botones.
+      const isMobile =
+        typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
+      map.fitBounds(
+        bounds,
+        isMobile
+          ? { paddingTopLeft: [28, 68], paddingBottomRight: [28, 28], maxZoom: 9 }
+          : { paddingTopLeft: [28, 68], paddingBottomRight: [28, 14], maxZoom: 9 },
+      );
     };
     fitAllRef.current = fitAll;
     fitAll();
@@ -179,9 +185,13 @@ export default function TownsMap({
       const isActive = name === activeTown;
       marker.setStyle({
         fillColor: isActive ? TOWN_ACTIVE : TOWN_FILL,
-        color: "#ffffff",
-        weight: 1.5,
+        color: isActive ? TOWN_FILL : "#ffffff",
+        weight: isActive ? 2.8 : 2.5,
       });
+      const element = marker.getElement();
+      if (element) {
+        element.classList.toggle("is-active", isActive);
+      }
       if (isActive) {
         marker.openTooltip();
       } else {

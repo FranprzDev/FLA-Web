@@ -17,5 +17,15 @@ export function useRouteLocale(locale: AmbientaliaLocale) {
       i18n.changeLanguage(locale);
     }
     document.documentElement.lang = locale === "en" ? "en" : "es";
+    document.documentElement.dataset.theme = "ambientalia";
+
+    return () => {
+      const path = window.location.pathname;
+      const stillAmbientalia =
+        path.startsWith("/programas/ambientalia") || path.startsWith("/en/programs/ambientalia");
+      if (!stillAmbientalia) {
+        delete document.documentElement.dataset.theme;
+      }
+    };
   }, [i18n, locale]);
 }

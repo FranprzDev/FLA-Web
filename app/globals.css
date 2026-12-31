@@ -66,6 +66,19 @@ html {
   scrollbar-color: #dc2626 #f1f1f1;
 }
 
+/* Páginas de Experiencia Ambientalia: barra de scroll en verde de marca */
+html[data-theme="ambientalia"] {
+  scrollbar-color: #006a57 #f1f1f1;
+}
+
+html[data-theme="ambientalia"]::-webkit-scrollbar-thumb {
+  background: #006a57;
+}
+
+html[data-theme="ambientalia"]::-webkit-scrollbar-thumb:hover {
+  background: #005445;
+}
+
 main {
   background-color: #fff;
 }

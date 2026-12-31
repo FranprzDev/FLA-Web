@@ -70,7 +70,7 @@
 
 .amb-cover-title {
   font-size: 40px;
-  line-height: 0.98;
+  line-height: 0.96;
 }
 
 @media (min-width: 768px) {
@@ -82,6 +82,7 @@
 .amb-section-title {
   font-size: 40px;
   line-height: 1;
+  text-wrap: balance;
 }
 
 @media (min-width: 768px) {
@@ -103,7 +104,7 @@
 
 .amb-lead {
   font-size: 21px;
-  line-height: 1.3;
+  line-height: 1.35;
   max-width: 62ch;
   margin: 0;
 }
@@ -132,25 +133,29 @@
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .amb-btn-primary {
   background: var(--amb-green);
   color: #fff;
   border: 2px solid var(--amb-green);
+  box-shadow: 0 10px 22px -12px rgba(0, 106, 87, 0.65);
 }
 
 .amb-btn-primary:hover {
   background: #005445;
   border-color: #005445;
   transform: translateY(-2px);
+  box-shadow: 0 14px 26px -12px rgba(0, 106, 87, 0.7);
 }
 
 .amb-btn-secondary {
   background: #fff;
   color: var(--amb-green);
   border: 2px solid var(--amb-green);
+  box-shadow: 0 8px 20px -14px rgba(0, 77, 64, 0.55);
 }
 
 .amb-btn-secondary:hover {
@@ -179,9 +184,10 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px;
+  padding: 5px;
   border-radius: 9999px;
   background: var(--amb-green-pale);
+  box-shadow: inset 0 0 0 1px rgba(0, 106, 87, 0.14), 0 4px 12px -6px rgba(0, 77, 64, 0.25);
 }
 
 .amb-selector a,
@@ -190,7 +196,7 @@
   align-items: center;
   justify-content: center;
   min-height: 40px;
-  padding: 6px 18px;
+  padding: 6px 20px;
   border-radius: 9999px;
   font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
   font-size: 18px;
@@ -198,11 +204,13 @@
   text-decoration: none;
   color: var(--amb-green);
   white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .amb-selector .is-active {
-  background: var(--amb-green);
+  background: linear-gradient(180deg, #007a64 0%, #006a57 100%);
   color: #fff;
+  box-shadow: 0 3px 8px -2px rgba(0, 77, 64, 0.45);
 }
 
 .amb-selector a:hover {
@@ -218,9 +226,9 @@
 .amb-organizers {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-wrap: nowrap;
-  border-top: 1px solid rgba(0, 106, 87, 0.16);
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(0, 106, 87, 0.14);
   padding-top: 20px;
   margin-top: 30px;
   background: #fff;
@@ -238,55 +246,81 @@
 .amb-organizers-logos {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .amb-organizer-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 48px;
+  height: 44px;
   text-decoration: none;
   color: var(--amb-green);
+  transition: opacity 0.18s ease;
+}
+
+.amb-organizer-link:hover {
+  opacity: 0.78;
 }
 
 .amb-organizer-link img {
   height: 100%;
   width: auto;
-  max-width: 150px;
+  max-width: 108px;
   object-fit: contain;
+}
+
+.amb-organizer-link--fla img {
+  max-width: 96px;
 }
 
 .amb-organizer-link:focus-visible {
   outline: 3px solid var(--amb-yellow);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.amb-organizers-divider {
+  width: 1px;
+  height: 34px;
+  background: rgba(0, 106, 87, 0.2);
+  flex: 0 0 auto;
 }
 
 .amb-wordmark {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 48px;
-  padding: 0 8px;
-  border: 1.5px solid rgba(0, 106, 87, 0.35);
-  border-radius: 5px;
   color: var(--amb-green);
   font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
-  font-size: 11px;
-  line-height: 1.05;
+  line-height: 1;
   text-align: center;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 
 .amb-wordmark--manomet {
-  width: 98px;
+  gap: 3px;
+}
+
+.amb-wordmark-main {
+  font-size: 20px;
+  letter-spacing: 0.04em;
+}
+
+.amb-wordmark-sub {
+  font-family: var(--font-arimo), 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 8px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(0, 106, 87, 0.82);
 }
 
 .amb-wordmark--network {
-  width: 60px;
-  font-size: 14px;
+  font-size: 20px;
+  letter-spacing: 0.08em;
 }
 
 @media (min-width: 768px) {
@@ -301,54 +335,53 @@
   }
 
   .amb-organizers-logos {
-    gap: 24px;
+    gap: 20px;
   }
 
   .amb-organizer-link {
-    height: 70px;
+    height: 58px;
   }
 
   .amb-organizer-link img {
-    max-width: 230px;
+    max-width: 168px;
   }
 
-  .amb-wordmark {
-    height: 70px;
-    padding: 0 14px;
-    font-size: 16px;
+  .amb-organizer-link--fla img {
+    max-width: 138px;
   }
 
-  .amb-wordmark--manomet {
-    width: 165px;
+  .amb-organizers-divider {
+    height: 42px;
+  }
+
+  .amb-wordmark-main {
+    font-size: 27px;
+  }
+
+  .amb-wordmark-sub {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
   }
 
   .amb-wordmark--network {
-    width: 92px;
-    font-size: 20px;
+    font-size: 27px;
   }
 }
 
-/* Placeholders de fotos */
-.amb-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Ilustraciones de marca en lugar de las fotos pendientes */
+.amb-art {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   background: #dce9e2;
-  color: var(--amb-green);
   overflow: hidden;
 }
 
-.amb-placeholder svg {
-  width: 24%;
-  max-width: 96px;
-  height: auto;
-  opacity: 0.32;
-}
-
-.amb-placeholder--cover svg {
-  max-width: 132px;
+.amb-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* Portada */
@@ -398,10 +431,16 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 22px;
   margin: 0;
   font-family: inherit;
   font-weight: 400;
+}
+
+@media (min-width: 768px) {
+  .amb-h1 {
+    gap: 28px;
+  }
 }
 
 /* Polaroid / instantánea */
@@ -410,9 +449,16 @@
   margin: 0;
   background: #fff;
   padding: 12px 12px 0;
-  border-radius: 2px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  border: 1px solid rgba(0, 40, 33, 0.05);
+  box-shadow: 0 1px 2px rgba(0, 40, 33, 0.1), 0 18px 36px -12px rgba(0, 40, 33, 0.3);
   transform: rotate(var(--amb-tilt, 0deg));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.amb-polaroid:hover {
+  transform: rotate(calc(var(--amb-tilt, 0deg) * 0.35)) translateY(-3px);
+  box-shadow: 0 2px 4px rgba(0, 40, 33, 0.09), 0 24px 44px -14px rgba(0, 40, 33, 0.34);
 }
 
 .amb-polaroid-media {
@@ -420,6 +466,7 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  border-radius: 2px;
   background: #dce9e2;
 }
 
@@ -453,8 +500,11 @@
   width: 84px;
   height: 21px;
   transform: translateX(-50%) rotate(-2deg);
-  opacity: 0.92;
+  opacity: 0.93;
   z-index: 2;
+  border-radius: 2px;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 60%);
+  box-shadow: 0 1px 2px rgba(0, 40, 33, 0.14);
 }
 
 /* Carruseles manuales */
@@ -483,16 +533,22 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.18s ease, opacity 0.18s ease;
+  box-shadow: 0 6px 16px -8px rgba(0, 77, 64, 0.45);
+  transition: background-color 0.18s ease, color 0.18s ease, opacity 0.18s ease,
+    transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .amb-carousel-btn:hover:not(:disabled) {
-  background: var(--amb-green-pale);
+  background: var(--amb-green);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -8px rgba(0, 77, 64, 0.55);
 }
 
 .amb-carousel-btn:disabled {
   opacity: 0.32;
   cursor: default;
+  box-shadow: none;
 }
 
 .amb-carousel-btn:focus-visible {
@@ -501,13 +557,16 @@
 }
 
 .amb-carousel--dark .amb-carousel-btn {
-  border-color: #fff;
+  border-color: rgba(255, 255, 255, 0.85);
   color: #fff;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
 }
 
 .amb-carousel--dark .amb-carousel-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.14);
+  background: #fff;
+  color: var(--amb-green);
+  border-color: #fff;
 }
 
 .amb-carousel-track {
@@ -551,16 +610,23 @@
   gap: 12px;
   height: 100%;
   background: #fff;
-  padding: 30px 22px 24px;
-  border-radius: 2px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+  padding: 32px 24px 26px;
+  border-radius: 16px;
+  border-top: 6px solid var(--amb-card-accent, var(--amb-green-light));
+  box-shadow: 0 2px 4px rgba(0, 40, 33, 0.06), 0 16px 30px -14px rgba(0, 40, 33, 0.28);
   transform: rotate(var(--amb-tilt, 0deg));
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.amb-activity-card:hover {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0, 40, 33, 0.07), 0 24px 40px -16px rgba(0, 40, 33, 0.34);
 }
 
 .amb-activity-card .amb-tape {
   width: 78px;
   height: 20px;
-  top: -11px;
+  top: -13px;
 }
 
 .amb-activity-title {
@@ -580,13 +646,13 @@
 
 /* A3 números quietos */
 .amb-stat {
-  border-top: 3px solid var(--amb-green-light);
-  padding-top: 16px;
+  border-top: 4px solid var(--amb-stat-accent, var(--amb-green-light));
+  padding-top: 18px;
 }
 
 .amb-stat-value {
   font-family: var(--font-fla), 'Helvetica Neue', Arial, sans-serif;
-  font-size: 58px;
+  font-size: 62px;
   line-height: 0.9;
   color: var(--amb-green);
   margin: 0;
@@ -594,7 +660,7 @@
 
 @media (min-width: 768px) {
   .amb-stat-value {
-    font-size: 72px;
+    font-size: 82px;
   }
 }
 
@@ -603,7 +669,7 @@
   font-size: 18px;
   line-height: 1.2;
   color: var(--amb-ink);
-  margin: 10px 0 0;
+  margin: 12px 0 0;
 }
 
 /* A5 localidades */
@@ -653,23 +719,26 @@
   font-size: 18px;
   line-height: 1;
   min-height: 44px;
-  padding: 8px 18px;
+  padding: 8px 20px;
   border-radius: 9999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.06);
   color: #fff;
   cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .amb-filter-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.7);
 }
 
 .amb-filter-btn[aria-pressed="true"] {
   background: var(--amb-yellow);
   border-color: var(--amb-yellow);
-  color: var(--amb-ink);
+  color: #004d40;
+  box-shadow: 0 6px 16px -6px rgba(255, 204, 38, 0.65);
 }
 
 .amb-filter-btn:focus-visible {
@@ -683,6 +752,15 @@
   height: 100%;
   background: #fff;
   color: var(--amb-ink);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 30, 24, 0.12), 0 18px 34px -16px rgba(0, 30, 24, 0.45);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.amb-project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 8px rgba(0, 30, 24, 0.14), 0 26px 44px -18px rgba(0, 30, 24, 0.5);
 }
 
 .amb-project-media {
@@ -706,12 +784,18 @@
   justify-content: center;
 }
 
+.amb-project-star svg {
+  width: 34%;
+  height: auto;
+  max-width: 110px;
+}
+
 .amb-project-body {
   display: flex;
   flex-direction: column;
   gap: 10px;
   flex: 1;
-  padding: 20px 20px 24px;
+  padding: 22px 22px 26px;
 }
 
 .amb-tag {
@@ -719,9 +803,10 @@
   font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
   font-size: 15px;
   line-height: 1;
-  padding: 6px 10px;
+  padding: 7px 13px;
   color: var(--amb-ink);
-  border-radius: 4px;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1px rgba(0, 40, 33, 0.08);
 }
 
 .amb-project-name {
@@ -765,7 +850,7 @@
   justify-content: space-between;
   gap: 20px;
   width: 100%;
-  padding: 20px 0;
+  padding: 20px 2px;
   background: transparent;
   border: 0;
   text-align: left;
@@ -774,6 +859,7 @@
   font-size: 21px;
   line-height: 1.2;
   color: var(--amb-ink);
+  transition: color 0.18s ease;
 }
 
 .amb-faq-trigger:hover {
@@ -783,40 +869,101 @@
 .amb-faq-trigger:focus-visible {
   outline: 3px solid var(--amb-yellow);
   outline-offset: 2px;
+  border-radius: 8px;
 }
 
 .amb-faq-icon {
   flex: 0 0 auto;
-  width: 26px;
-  height: 26px;
+  width: 34px;
+  height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border-radius: 9999px;
+  background: var(--amb-sky-soft);
+  border: 1.5px solid rgba(0, 106, 87, 0.35);
   color: var(--amb-green);
+  font-size: 24px;
+  line-height: 1;
+  padding-bottom: 3px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.amb-faq-trigger[aria-expanded="true"] .amb-faq-icon {
+  background: var(--amb-green);
+  border-color: var(--amb-green);
+  color: #fff;
+  transform: rotate(180deg);
 }
 
 .amb-faq-panel {
-  padding: 0 0 22px;
+  padding: 0 2px 22px;
   max-width: 70ch;
 }
 
 /* Tarjetas de enlace entre páginas (A8 / L7) */
 .amb-cross-card {
-  background: var(--amb-sky-soft);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e3f1f1 0%, #edf5ec 55%, #f5f7f0 100%);
+  border: 1px solid rgba(0, 106, 87, 0.1);
   border-radius: 24px;
   padding: 32px 24px;
+  box-shadow: 0 16px 36px -20px rgba(0, 77, 64, 0.4);
+}
+
+.amb-cross-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.amb-cross-deco {
+  position: absolute;
+  right: -26px;
+  bottom: -26px;
+  width: 230px;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.82;
 }
 
 @media (min-width: 768px) {
   .amb-cross-card {
     padding: 44px 48px;
   }
+
+  .amb-cross-deco {
+    width: 320px;
+    right: -22px;
+    bottom: -40px;
+  }
 }
 
 /* A9 / L8 — Apoyar */
 .amb-support {
-  background: var(--amb-green-pale);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f2f8ef 0%, #eef5e6 55%, #e6f1ea 100%);
   padding: 64px 0;
+}
+
+.amb-support::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  width: 620px;
+  height: 620px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(68, 173, 183, 0.16) 0%, rgba(68, 173, 183, 0) 68%);
+  pointer-events: none;
+}
+
+.amb-support > .amb-container {
+  position: relative;
+  z-index: 1;
 }
 
 @media (min-width: 768px) {
@@ -850,19 +997,23 @@
 .amb-map-wrap {
   position: relative;
   width: 100%;
-  background: #e9e7e2;
+  border-radius: 22px;
   overflow: hidden;
+  background: #d2eddf;
+  border: 1px solid rgba(0, 106, 87, 0.14);
+  box-shadow: 0 2px 4px rgba(0, 77, 64, 0.08), 0 24px 46px -24px rgba(0, 77, 64, 0.52);
+  isolation: isolate;
 }
 
 .amb-map {
   width: 100%;
   height: 360px;
-  background: #e9e7e2;
+  background: #d2eddf;
 }
 
 @media (min-width: 768px) {
   .amb-map {
-    height: 480px;
+    height: 560px;
   }
 }
 
@@ -872,27 +1023,31 @@
   justify-content: center;
   width: 100%;
   height: 360px;
-  background: #dce9e2;
+  border-radius: 22px;
+  background: #e6f1ee;
 }
 
 @media (min-width: 768px) {
   .amb-map-loading {
-    height: 480px;
+    height: 560px;
   }
 }
 
 .amb-map-controls {
   position: absolute;
-  top: 12px;
+  top: 10px;
   z-index: 1000;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 9px;
 }
 
+/* Los controles de Ansenuza van en fila arriba a la izquierda */
 .amb-map-controls--left {
   left: 12px;
-  align-items: flex-start;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
 }
 
 .amb-map-controls--right {
@@ -904,40 +1059,51 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 9999px;
   background: #fff;
-  border: 1.5px solid rgba(0, 106, 87, 0.35);
+  border: 1px solid rgba(0, 106, 87, 0.22);
   color: var(--amb-green);
   font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
-  font-size: 22px;
+  font-size: 24px;
   line-height: 1;
+  padding-bottom: 3px;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 6px 16px -6px rgba(0, 60, 50, 0.4), 0 1px 2px rgba(0, 60, 50, 0.12);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease,
+    transform 0.16s ease;
 }
 
 .amb-map-zoom:hover {
-  background: var(--amb-green-pale);
+  background: var(--amb-green);
+  border-color: var(--amb-green);
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 .amb-map-all {
-  min-height: 40px;
-  padding: 6px 14px;
+  min-height: 42px;
+  padding: 8px 16px;
   border-radius: 9999px;
   background: #fff;
-  border: 1.5px solid rgba(0, 106, 87, 0.35);
+  border: 1px solid rgba(0, 106, 87, 0.22);
   color: var(--amb-green);
   font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif;
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 6px 16px -6px rgba(0, 60, 50, 0.4), 0 1px 2px rgba(0, 60, 50, 0.12);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease,
+    transform 0.16s ease;
 }
 
 .amb-map-all:hover {
-  background: var(--amb-green-pale);
+  background: var(--amb-green);
+  border-color: var(--amb-green);
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 .amb-map-zoom:focus-visible,
@@ -948,13 +1114,33 @@
 
 .amb-experience .leaflet-container {
   font-family: var(--font-arimo), Arial, sans-serif;
-  background: #e9e7e2;
+  background: #d2eddf;
+  outline: none !important;
+}
+
+/* El mapa nunca muestra el recuadro blanco del foco: el foco visible va en
+   cada marcador y en los botones de control. */
+.amb-experience .leaflet-container:focus,
+.amb-experience .leaflet-container:focus-visible,
+.amb-experience .leaflet-container svg:focus,
+.amb-experience .leaflet-pane:focus,
+.amb-experience .leaflet-pane > svg:focus {
+  outline: none !important;
+}
+
+/* Tinte cálido del mapa base Esri para armonizar con la paleta Ambientalia */
+.amb-map-wrap .leaflet-tile-pane {
+  filter: sepia(0.42) hue-rotate(78deg) saturate(0.86) brightness(1.03) contrast(0.97);
 }
 
 .amb-experience .leaflet-control-attribution {
   font-size: 10px;
-  background: rgba(255, 255, 255, 0.82);
+  line-height: 1.4;
+  background: rgba(255, 255, 255, 0.8);
   color: #24312d;
+  padding: 2px 8px;
+  border-top-left-radius: 10px;
+  backdrop-filter: blur(4px);
 }
 
 .amb-experience .leaflet-control-attribution a {
@@ -963,27 +1149,83 @@
 
 .amb-map-wrap .leaflet-interactive {
   cursor: pointer;
+  outline: none !important;
 }
 
-.amb-map-wrap .leaflet-interactive:focus {
-  outline: 2px solid #006a57;
-  outline-offset: 3px;
+/* Puntos de las 22 localidades (A5) */
+.amb-town-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 1px 2px rgba(0, 40, 33, 0.4));
+  transition: transform 0.18s ease, fill 0.18s ease, stroke 0.18s ease;
+}
+
+.amb-town-dot.is-active {
+  transform: scale(1.42);
+  filter: drop-shadow(0 2px 4px rgba(0, 40, 33, 0.45));
+}
+
+.amb-town-dot:focus-visible {
+  outline: none !important;
+  filter: drop-shadow(0 0 4px rgba(0, 106, 87, 0.95)) drop-shadow(0 1px 2px rgba(0, 40, 33, 0.4));
 }
 
 .amb-map-tooltip {
   background: #fff !important;
   color: #24312d !important;
   border: 1.5px solid #006a57 !important;
-  border-radius: 4px !important;
+  border-radius: 9999px !important;
   font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif !important;
   font-size: 15px !important;
-  line-height: 1.1 !important;
-  padding: 3px 8px !important;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15) !important;
+  line-height: 1 !important;
+  padding: 5px 12px 4px !important;
+  box-shadow: 0 8px 18px -6px rgba(0, 40, 33, 0.35) !important;
 }
 
 .amb-map-tooltip::before {
   display: none !important;
+}
+
+/* Puntos y etiquetas de los seis lagos (L4) */
+.amb-lake-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 1px 2px rgba(0, 40, 33, 0.42));
+  transition: transform 0.22s ease, fill 0.22s ease, stroke 0.22s ease;
+}
+
+.amb-lake-dot.is-selected {
+  transform: scale(1.12);
+}
+
+.amb-lake-dot.is-focused {
+  filter: drop-shadow(0 0 4px rgba(0, 106, 87, 0.95)) drop-shadow(0 1px 2px rgba(0, 40, 33, 0.4));
+}
+
+.amb-lake-ring {
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9));
+}
+
+.amb-lake-ring.is-pulsing {
+  animation: amb-ring-pop 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes amb-ring-pop {
+  0% {
+    transform: scale(1.55);
+    opacity: 0.15;
+  }
+  60% {
+    transform: scale(0.95);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .amb-lake-label {
@@ -991,22 +1233,37 @@
   border: none !important;
   box-shadow: none !important;
   padding: 0 2px !important;
-  color: #006a57 !important;
+  color: #004d40 !important;
   font-family: var(--font-contrail), 'Arial Narrow', Arial, sans-serif !important;
   font-size: 15px !important;
   line-height: 1.1 !important;
   white-space: nowrap;
-  text-shadow: 0 0 3px #fff, 0 0 6px #fff, 0 0 9px rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 0 #fff, 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff, 1px 1px 0 #fff,
+    -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff, 0 0 7px rgba(255, 255, 255, 0.95);
+  transition: color 0.2s ease;
+}
+
+.amb-lake-label.is-selected {
+  color: #006a57 !important;
 }
 
 .amb-lake-label::before {
   display: none !important;
 }
 
+@media (min-width: 768px) {
+  .amb-lake-label {
+    font-size: 16px !important;
+  }
+}
+
 /* Ficha de lago (L4.4) */
 .amb-lake-card {
   background: #fff;
-  border: 1px solid rgba(0, 106, 87, 0.15);
+  border: 1px solid rgba(0, 106, 87, 0.13);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 77, 64, 0.06), 0 20px 40px -24px rgba(0, 77, 64, 0.45);
 }
 
 .amb-lake-photo {
@@ -1020,6 +1277,7 @@
 .amb-lake-name {
   font-size: 34px;
   line-height: 1;
+  color: var(--amb-ink);
 }
 
 @media (min-width: 768px) {
@@ -1061,8 +1319,21 @@
 }
 
 .amb-quote-band {
-  background: var(--amb-sky-soft);
+  position: relative;
+  background: linear-gradient(135deg, #e3f1f1 0%, #ecf5ec 60%, #f5f7f0 100%);
   padding: 56px 0;
+}
+
+.amb-quote-band::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 120px;
+  height: 5px;
+  border-radius: 9999px;
+  transform: translateX(-50%);
+  background: var(--amb-turq);
 }
 
 @media (min-width: 768px) {
@@ -1104,7 +1375,10 @@
   }
 
   .amb-polaroid,
-  .amb-activity-card {
+  .amb-activity-card,
+  .amb-polaroid:hover,
+  .amb-activity-card:hover,
+  .amb-project-card:hover {
     transform: none !important;
   }
 

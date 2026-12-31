@@ -7,6 +7,7 @@ import {
   type AmbientaliaLocale,
   type AnsenuzaCopy,
 } from "@/lib/data/ambientalia-content";
+import AmbientaliaArt, { type AmbientaliaArtVariant } from "./AmbientaliaArt";
 
 export function TitleStroke({ tone = "green" }: { tone?: "green" | "turquoise" }) {
   const stroke = tone === "turquoise" ? "#44adb7" : "#559833";
@@ -100,7 +101,7 @@ export function Organizers({ locale }: { locale: AmbientaliaLocale }) {
       <div className="amb-organizers-logos">
         <Link
           href="/"
-          className="amb-organizer-link"
+          className="amb-organizer-link amb-organizer-link--fla"
           aria-label="Fundación Líderes de Ansenuza"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -111,6 +112,7 @@ export function Organizers({ locale }: { locale: AmbientaliaLocale }) {
             height={300}
           />
         </Link>
+        <span className="amb-organizers-divider" aria-hidden="true" />
         <a
           href="https://manomet.org"
           target="_blank"
@@ -119,9 +121,11 @@ export function Organizers({ locale }: { locale: AmbientaliaLocale }) {
           aria-label="Manomet Conservation Sciences"
         >
           <span className="amb-wordmark amb-wordmark--manomet" aria-hidden="true">
-            Manomet Conservation Sciences
+            <span className="amb-wordmark-main">Manomet</span>
+            <span className="amb-wordmark-sub">Conservation Sciences</span>
           </span>
         </a>
+        <span className="amb-organizers-divider" aria-hidden="true" />
         <a
           href="https://whsrn.org"
           target="_blank"
@@ -138,57 +142,21 @@ export function Organizers({ locale }: { locale: AmbientaliaLocale }) {
   );
 }
 
-export function PhotoPlaceholder({
-  label,
-  cover = false,
-}: {
-  label: string;
-  cover?: boolean;
-}) {
-  return (
-    <div
-      role="img"
-      aria-label={label}
-      className={`amb-placeholder${cover ? " amb-placeholder--cover" : ""}`}
-    >
-      <svg viewBox="0 0 64 52" aria-hidden="true" focusable="false">
-        <rect
-          x="6"
-          y="8"
-          width="52"
-          height="38"
-          rx="5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-        />
-        <circle cx="20" cy="21" r="5" fill="none" stroke="currentColor" strokeWidth="3" />
-        <path
-          d="M10 40 L25 26 L36 36 L44 29 L55 40"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </div>
-  );
-}
-
 export function AmbientaliaMedia({
   src,
   alt,
   cover = false,
   priority = false,
+  art,
 }: {
   src?: string;
   alt: string;
   cover?: boolean;
   priority?: boolean;
+  art?: AmbientaliaArtVariant;
 }) {
   if (!src) {
-    return <PhotoPlaceholder label={alt} cover={cover} />;
+    return art ? <AmbientaliaArt variant={art} label={alt} /> : null;
   }
 
   return (
@@ -209,12 +177,14 @@ export function Polaroid({
   caption,
   tapeColor = "#add07e",
   tilt = -1.5,
+  art,
 }: {
   src?: string;
   alt: string;
   caption?: string;
   tapeColor?: string;
   tilt?: number;
+  art?: AmbientaliaArtVariant;
 }) {
   const style = { "--amb-tilt": `${tilt}deg` } as CSSProperties;
 
@@ -222,7 +192,7 @@ export function Polaroid({
     <figure className="amb-polaroid" style={style}>
       <span className="amb-tape" aria-hidden="true" style={{ backgroundColor: tapeColor }} />
       <div className="amb-polaroid-media">
-        <AmbientaliaMedia src={src} alt={alt} />
+        <AmbientaliaMedia src={src} alt={alt} art={art} />
       </div>
       {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>
@@ -260,6 +230,43 @@ export function ChevronIcon({ direction }: { direction: "left" | "right" }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+    </svg>
+  );
+}
+
+export function CrossCardDeco() {
+  return (
+    <svg
+      className="amb-cross-deco"
+      viewBox="0 0 320 200"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g fill="none" stroke="#44adb7" strokeWidth="3" strokeLinecap="round" opacity="0.55">
+        <path d="M -20 168 C 40 150 90 170 150 156 C 210 142 260 162 340 146" />
+        <path
+          d="M 10 190 C 70 172 120 192 180 178 C 240 164 290 184 350 170"
+          opacity="0.7"
+        />
+      </g>
+      <g fill="none" stroke="#006a57" strokeWidth="2.4" opacity="0.26">
+        <circle cx="252" cy="96" r="32" />
+        <circle cx="252" cy="96" r="54" />
+        <circle cx="252" cy="96" r="78" />
+      </g>
+      <circle cx="252" cy="96" r="18" fill="#ffcc26" opacity="0.9" />
+      <g
+        fill="none"
+        stroke="#006a57"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity="0.75"
+      >
+        <path d="M 92 72 Q 104 58 116 72 Q 128 58 140 72" />
+        <path d="M 150 48 Q 159 38 168 48 Q 177 38 186 48" opacity="0.8" />
+      </g>
+      <path d="M 0 200 C 60 176 130 186 200 196 L 200 200 Z" fill="#b3d335" opacity="0.35" />
     </svg>
   );
 }

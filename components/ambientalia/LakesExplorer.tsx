@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { AMBIENTALIA_LAKES } from "@/lib/data/ambientalia-lakes";
 import type { AmbientaliaLocale, SalineLakesCopy } from "@/lib/data/ambientalia-content";
 import { AmbientaliaMedia } from "./shared";
+import { lakeArtVariant } from "./AmbientaliaArt";
 
 const LakesMap = dynamic(() => import("./LakesMap"), {
   ssr: false,
@@ -44,7 +45,11 @@ export default function LakesExplorer({ locale, copy }: LakesExplorerProps) {
 
       <article className="amb-lake-card" aria-live="polite">
         <div className="amb-lake-photo">
-          <AmbientaliaMedia src={lake.photoUrl} alt={photoAlt} />
+          <AmbientaliaMedia
+            src={lake.photoUrl}
+            alt={photoAlt}
+            art={lakeArtVariant(lake.id)}
+          />
         </div>
         <div className="p-5 md:p-6">
           <h3 className="amb-title amb-lake-name">{lake.name}</h3>

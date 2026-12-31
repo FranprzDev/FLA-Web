@@ -24,8 +24,9 @@ export interface AmbientaliaProject {
 }
 
 // Los proyectos 1 a 4 tienen foto en el documento original de Manuel; como esas
-// fotos todavía no están en el repo, se usa un placeholder limpio hasta reemplazarlas.
-const PHOTO_PENDING = "/images/ambientalia/foto-pendiente.svg";
+// fotos todavía no están en el repo, se marca la foto pendiente y la tarjeta
+// muestra una ilustración de marca hasta que se cargue el `photoUrl` real.
+export const PHOTO_PENDING = "/images/ambientalia/foto-pendiente.svg";
 
 export const AMBIENTALIA_PROJECTS: AmbientaliaProject[] = [
   {

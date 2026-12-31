@@ -1,6 +1,7 @@
 'use client'
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useMemo } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { ChevronDown } from "lucide-react"
@@ -15,6 +16,27 @@ import { ACTIVE_PROGRAMS_BY_LOCALE } from "@/lib/data/programs-i18n"
 
 export default function Header() {
   const { t, i18n } = useTranslation()
+  const pathname = usePathname() ?? ""
+  const isAmbientalia =
+    pathname === "/programas/ambientalia" ||
+    pathname.startsWith("/programas/ambientalia/") ||
+    pathname === "/en/programs/ambientalia" ||
+    pathname.startsWith("/en/programs/ambientalia/")
+  const headerTheme = isAmbientalia
+    ? "border-b border-[#004d40] bg-gradient-to-r from-[#004d40] via-[#006a57] to-[#004d40] shadow-[0_4px_22px_rgba(0,77,64,0.28)]"
+    : "border-b border-[#a81c1c] bg-gradient-to-r from-[#bc2222] via-[#f45e5e] to-[#bc2222] shadow-md"
+  const hoverPill = isAmbientalia ? "rgba(255,204,38,0.24)" : "rgba(255,255,255,0.25)"
+  const activePill = isAmbientalia ? "rgba(179,211,53,0.22)" : "rgba(255,255,255,0.18)"
+  const submenuPanel = isAmbientalia
+    ? "border-[#006a57]/20"
+    : "border-[#a81c1c]/20"
+  const submenuLink = isAmbientalia
+    ? "text-[#24312d] hover:bg-[#eef5e6] hover:text-[#006a57]"
+    : "text-[#3a1414] hover:bg-[#fff1ee] hover:text-[#bc2222]"
+  const contactText = isAmbientalia ? "text-[#006a57]" : "text-[#bc2222]"
+  const mobileMenuBg = isAmbientalia
+    ? "bg-gradient-to-b from-[#004d40] via-[#006a57] to-[#00806a] border-b border-[#004d40]"
+    : "bg-gradient-to-b from-[#bc2222] via-[#d63c3c] to-[#f45e5e] border-b border-[#a81c1c]"
   const {
     hoveredItem,
     isActive,
@@ -65,7 +87,10 @@ export default function Header() {
   const isSubmenuOpen = (name: string) => hoveredItem === name || openSubmenu === name
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-[100] border-b border-[#a81c1c] bg-gradient-to-r from-[#bc2222] via-[#f45e5e] to-[#bc2222] shadow-md backdrop-blur-sm">
+    <header
+      className={`fixed top-0 left-0 right-0 z-[100] ${headerTheme} backdrop-blur-sm`}
+      data-theme={isAmbientalia ? "ambientalia" : undefined}
+    >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
@@ -98,7 +123,7 @@ export default function Header() {
                       <motion.div
                         layoutId={isActive(item.name) ? "activeBackground" : "hoverBackground"}
                         className="absolute inset-0 rounded-full"
-                        style={{ backgroundColor: hoveredItem === item.name ? "rgba(255,255,255,0.25)" : "rgba(255,255,255,0.18)" }}
+                        style={{ backgroundColor: hoveredItem === item.name ? hoverPill : activePill }}
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.8 }}
@@ -146,7 +171,7 @@ export default function Header() {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: -8 }}
                           transition={{ duration: 0.15 }}
-                          className="absolute left-0 top-full z-20 mt-2 before:absolute before:-top-2 before:left-0 before:right-0 before:h-2 before:content-[''] min-w-[220px] max-w-[280px] rounded-2xl border border-[#a81c1c]/20 bg-white p-2 shadow-xl"
+                          className={`absolute left-0 top-full z-20 mt-2 before:absolute before:-top-2 before:left-0 before:right-0 before:h-2 before:content-[''] min-w-[220px] max-w-[280px] rounded-2xl border ${submenuPanel} bg-white p-2 shadow-xl`}
                         >
                           {submenuItems.map((sub) => (
                             <Link
@@ -154,7 +179,7 @@ export default function Header() {
                               href={sub.href}
                               role="menuitem"
                               onClick={closeSubmenu}
-                              className="block rounded-xl px-4 py-2 text-sm font-medium text-[#3a1414] transition-colors hover:bg-[#fff1ee] hover:text-[#bc2222]"
+                              className={`block rounded-xl px-4 py-2 text-sm font-medium transition-colors ${submenuLink}`}
                             >
                               {sub.label}
                             </Link>
@@ -169,8 +194,8 @@ export default function Header() {
           </nav>
 
           <div className="hidden lg:flex items-center space-x-6">
-            <LanguageSwitcher />
-            <Button asChild className="bg-white hover:bg-white/90 text-[#bc2222] px-8 py-2 rounded-full font-bold shadow transition uppercase">
+            <LanguageSwitcher accent={isAmbientalia ? "ambientalia" : "default"} />
+            <Button asChild className={`bg-white hover:bg-white/90 ${contactText} px-8 py-2 rounded-full font-bold shadow transition uppercase`}>
               <Link href="/contactanos">{t("nav.contactanos")}</Link>
             </Button>
           </div>
@@ -208,7 +233,7 @@ export default function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden bg-gradient-to-b from-[#bc2222] via-[#d63c3c] to-[#f45e5e] border-b border-[#a81c1c] overflow-hidden text-white"
+            className={`lg:hidden ${mobileMenuBg} overflow-hidden text-white`}
           >
             <div className="container mx-auto px-4 py-8">
               <nav className="flex flex-col space-y-2">
@@ -288,7 +313,7 @@ export default function Header() {
                 <div className="pt-6 pb-2 border-t border-white/20">
                   <div className="flex items-center justify-between px-4 mb-6">
                     <span className="text-sm font-medium opacity-70 uppercase tracking-wider">{t("language.label")}</span>
-                    <LanguageSwitcher />
+                    <LanguageSwitcher accent={isAmbientalia ? "ambientalia" : "default"} />
                   </div>
                 </div>
 
@@ -298,7 +323,7 @@ export default function Header() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: NAV_ITEMS.length * 0.1 + 0.2, duration: 0.3, ease: "easeOut" }}
                 >
-                  <Button asChild className="w-full bg-white text-[#bc2222] hover:bg-white/90 px-8 py-6 rounded-xl font-bold text-lg shadow-lg transition uppercase">
+                  <Button asChild className={`w-full bg-white ${contactText} hover:bg-white/90 px-8 py-6 rounded-xl font-bold text-lg shadow-lg transition uppercase`}>
                     <Link
                       href="/contactanos"
                       onClick={closeMobileMenu}

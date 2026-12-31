@@ -12,11 +12,17 @@ import {
   type AmbientaliaLocale,
   type AnsenuzaCopy,
 } from "@/lib/data/ambientalia-content";
-import { AMBIENTALIA_PROJECTS, type AmbientaliaProjectType } from "@/lib/data/ambientalia-projects";
+import {
+  AMBIENTALIA_PROJECTS,
+  PHOTO_PENDING,
+  type AmbientaliaProjectType,
+} from "@/lib/data/ambientalia-projects";
+import AmbientaliaArt, { type AmbientaliaArtVariant } from "./AmbientaliaArt";
 import ManualCarousel from "./ManualCarousel";
 import TownsExplorer from "./TownsExplorer";
 import {
   AmbientaliaMedia,
+  CrossCardDeco,
   Organizers,
   PageSelector,
   Polaroid,
@@ -38,6 +44,15 @@ const TYPE_COLORS: Record<AmbientaliaProjectType, string> = {
 
 const ACTIVITY_TAPE = ["#add07e", "#7cc7ce", "#ffcc26", "#8fd3d8", "#add07e", "#7cc7ce", "#ffcc26"];
 const ACTIVITY_TILT = [-1.6, 1.2, -1.0, 1.5, -1.3, 1.1, -1.4];
+const STAT_ACCENTS = ["#006a57", "#44adb7", "#ffcc26"];
+
+// Ilustraciones de marca para los cuatro proyectos cuya foto todavía no está en el repo.
+const PROJECT_ART: Record<string, AmbientaliaArtVariant> = {
+  "Huellas del Ñandú": "project-huellas",
+  "El último eslabón": "project-eslabon",
+  "Sabores de Ansenuza": "project-sabores",
+  ICARA: "project-icara",
+};
 
 function InscriptionNotice({
   locale,
@@ -150,7 +165,7 @@ export default function AnsenuzaPage({ locale }: { locale: AmbientaliaLocale }) 
       {/* A1 — Portada */}
       <section>
         <div className="amb-cover-media">
-          <AmbientaliaMedia alt={copy.coverCaption} cover priority />
+          <AmbientaliaMedia alt={copy.coverCaption} cover priority art="cover-ansenuza" />
         </div>
         <div className="amb-container">
           <p className="amb-cover-caption">{copy.coverCaption}</p>
@@ -199,6 +214,7 @@ export default function AnsenuzaPage({ locale }: { locale: AmbientaliaLocale }) 
               caption={copy.lagoon.caption}
               tapeColor="#add07e"
               tilt={-1.6}
+              art="flamingo"
             />
           </div>
           <div>
@@ -227,8 +243,16 @@ export default function AnsenuzaPage({ locale }: { locale: AmbientaliaLocale }) 
           </div>
 
           <div className="mt-12 grid gap-8 md:grid-cols-3 md:gap-10">
-            {copy.about.stats.map((stat) => (
-              <div key={stat.label} className="amb-stat">
+            {copy.about.stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className="amb-stat"
+                style={
+                  {
+                    "--amb-stat-accent": STAT_ACCENTS[index % STAT_ACCENTS.length],
+                  } as CSSProperties
+                }
+              >
                 <p className="amb-stat-value">{stat.value}</p>
                 <p className="amb-stat-label">{stat.label}</p>
               </div>
@@ -247,15 +271,17 @@ export default function AnsenuzaPage({ locale }: { locale: AmbientaliaLocale }) 
             header={<SectionHeading tone="green">{copy.activities.title}</SectionHeading>}
           >
             {copy.activities.items.map((activity, index) => {
+              const accent = ACTIVITY_TAPE[index % ACTIVITY_TAPE.length];
               const cardStyle = {
                 "--amb-tilt": `${ACTIVITY_TILT[index % ACTIVITY_TILT.length]}deg`,
+                "--amb-card-accent": accent,
               } as CSSProperties;
               return (
                 <article key={activity.title} className="amb-activity-card" style={cardStyle}>
                   <span
                     className="amb-tape"
                     aria-hidden="true"
-                    style={{ backgroundColor: ACTIVITY_TAPE[index % ACTIVITY_TAPE.length] }}
+                    style={{ backgroundColor: accent }}
                   />
                   <h3 className="amb-activity-title">{activity.title}</h3>
                   <p className="amb-activity-body">
@@ -334,17 +360,24 @@ export default function AnsenuzaPage({ locale }: { locale: AmbientaliaLocale }) 
                     ? (project.photoAltEn ?? project.name)
                     : (project.photoAltEs ?? project.name);
                 const meta = [String(project.year), project.location].filter(Boolean).join(" · ");
+                const hasRealPhoto = Boolean(
+                  project.photoUrl && project.photoUrl !== PHOTO_PENDING,
+                );
+                const artVariant = PROJECT_ART[project.name];
+                const showStar = !hasRealPhoto && !artVariant;
                 return (
                   <article key={project.name} className="amb-project-card">
                     <div
-                      className={`amb-project-media${project.photoUrl ? "" : " amb-project-star"}`}
-                      style={project.photoUrl ? undefined : { backgroundColor: typeColor }}
+                      className={`amb-project-media${showStar ? " amb-project-star" : ""}`}
+                      style={showStar ? { backgroundColor: typeColor } : undefined}
                     >
-                      {project.photoUrl ? (
+                      {hasRealPhoto ? (
                         <AmbientaliaMedia src={project.photoUrl} alt={alt} />
-                      ) : (
-                        <StarIcon />
-                      )}
+                      ) : null}
+                      {!hasRealPhoto && artVariant ? (
+                        <AmbientaliaArt variant={artVariant} label={alt} />
+                      ) : null}
+                      {showStar ? <StarIcon /> : null}
                     </div>
                     <div className="amb-project-body">
                       <span className="amb-tag" style={{ backgroundColor: typeColor }}>
@@ -415,6 +448,7 @@ export default function AnsenuzaPage({ locale }: { locale: AmbientaliaLocale }) 
       <section>
         <div className="amb-container pb-12 md:pb-16">
           <div className="amb-cross-card flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+            <CrossCardDeco />
             <div className="max-w-[62ch]">
               <SectionHeading tone="green">{copy.otherLakes.title}</SectionHeading>
               <div className="mt-5">

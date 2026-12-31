@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react"
 import { useTranslation } from "react-i18next"
 
-export default function NewsletterForm() {
+export default function NewsletterForm({ accent = "default" }: { accent?: "default" | "ambientalia" }) {
   const { t } = useTranslation()
   const [email, setEmail] = useState("")
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "duplicate" | "error">("idle")
@@ -39,6 +39,14 @@ export default function NewsletterForm() {
     }
   }
 
+  const isAmbientalia = accent === "ambientalia"
+  const inputFocus = isAmbientalia
+    ? "focus:ring-[#44adb7]/60 focus:border-[#44adb7]/60"
+    : "focus:ring-red-600/50 focus:border-red-600/50"
+  const submitColors = isAmbientalia
+    ? "bg-[#006a57] hover:bg-[#005445] disabled:bg-[#004d40]"
+    : "bg-red-600 hover:bg-red-700 disabled:bg-red-800"
+
   return (
     <div className="space-y-6">
       <h3 className="text-xl font-fla text-white tracking-wider uppercase">
@@ -58,14 +66,14 @@ export default function NewsletterForm() {
             placeholder={t("footer.emailPlaceholder")}
             aria-label={t("footer.emailPlaceholder")}
             required
-            className="w-full pl-6 pr-16 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-red-600/50 focus:border-red-600/50 transition-all disabled:cursor-not-allowed disabled:opacity-70"
+            className={`w-full pl-6 pr-16 py-4 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 ${inputFocus} transition-all disabled:cursor-not-allowed disabled:opacity-70`}
             disabled={status === "loading"}
           />
           <button
             type="submit"
             disabled={status === "loading"}
             aria-label={t("footer.submitAriaLabel")}
-            className="absolute right-2 top-2 bottom-2 bg-red-600 hover:bg-red-700 text-white px-5 rounded-xl font-black transition-all transform active:scale-95 flex items-center justify-center disabled:cursor-not-allowed disabled:bg-red-800"
+            className={`absolute right-2 top-2 bottom-2 ${submitColors} text-white px-5 rounded-xl font-black transition-all transform active:scale-95 flex items-center justify-center disabled:cursor-not-allowed`}
           >
             <span>{status === "loading" ? "..." : "->"}</span>
           </button>

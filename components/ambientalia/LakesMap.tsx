@@ -14,6 +14,7 @@ interface LakesMapProps {
 
 const LAKE_FILL = "#006a57";
 const LAKE_ACTIVE_RING = "#006a57";
+const LAKE_SELECTED = "#004d40";
 
 // Dirección del nombre de cada lago para que los seis nombres queden siempre
 // visibles sin pisarse entre sí en la vista inicial.
@@ -39,6 +40,7 @@ export default function LakesMap({
   const ringRef = useRef<L.CircleMarker | null>(null);
   const fitAllRef = useRef<(() => void) | null>(null);
   const onSelectRef = useRef(onSelectLake);
+  const firstSelectionRef = useRef(true);
 
   useEffect(() => {
     onSelectRef.current = onSelectLake;
@@ -79,6 +81,8 @@ export default function LakesMap({
       );
 
     // Tiles claros de Esri (sin API key) con atribución visible.
+    // Solo el mapa base: la capa de referencia agrega nombres de ciudades y
+    // recuadros blancos que ensucian los lagos.
     L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
       {
@@ -87,29 +91,26 @@ export default function LakesMap({
           "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors, and the GIS user community",
       },
     ).addTo(map);
-    L.tileLayer(
-      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
-      { maxZoom: 16 },
-    ).addTo(map);
 
     const markers = markersRef.current;
     markers.clear();
 
     // Anillo fino para señalar el lago elegido, sin cambiar el punto verde de 18 px.
     const ring = L.circleMarker([-30.7, -62.6], {
-      radius: 13,
-      weight: 2,
+      radius: 14,
+      weight: 2.5,
       color: LAKE_ACTIVE_RING,
       fill: false,
       interactive: false,
       className: "amb-lake-ring",
+      opacity: 0.95,
     }).addTo(map);
     ringRef.current = ring;
 
     for (const lake of AMBIENTALIA_LAKES) {
       const marker = L.circleMarker([lake.lat, lake.lng], {
         radius: 9,
-        weight: 1.5,
+        weight: 2.5,
         color: "#ffffff",
         fillColor: LAKE_FILL,
         fillOpacity: 1,
@@ -120,12 +121,12 @@ export default function LakesMap({
         LAKE_LABEL_DIRECTION[lake.id] ?? (lake.lng > -63 ? "left" : "right");
       const offset =
         direction === "left"
-          ? L.point(-10, 0)
+          ? L.point(-15, 0)
           : direction === "right"
-            ? L.point(10, 0)
+            ? L.point(15, 0)
             : direction === "bottom"
-              ? L.point(0, 10)
-              : L.point(0, -10);
+              ? L.point(0, 15)
+              : L.point(0, -15);
       marker.bindTooltip(lake.name, {
         permanent: true,
         direction,
@@ -150,6 +151,12 @@ export default function LakesMap({
             onSelectRef.current(lake.id);
           }
         });
+        element.addEventListener("focus", () => {
+          element.classList.add("is-focused");
+        });
+        element.addEventListener("blur", () => {
+          element.classList.remove("is-focused");
+        });
       }
 
       marker.on("click", () => {
@@ -162,7 +169,23 @@ export default function LakesMap({
     );
 
     const fitAll = () => {
-      map.fitBounds(bounds, { padding: [34, 34], maxZoom: 5 });
+      // En escritorio el mapa tiene más altura (560 px) y así entra en zoom entero 3,
+      // sin escalar los tiles. En móvil se deja más aire abajo para las etiquetas del sur.
+      const isDesktop =
+        typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches;
+      if (isDesktop) {
+        map.fitBounds(bounds, {
+          paddingTopLeft: [30, 12],
+          paddingBottomRight: [30, 50],
+          maxZoom: 5,
+        });
+      } else {
+        map.fitBounds(bounds, {
+          paddingTopLeft: [30, 30],
+          paddingBottomRight: [30, 66],
+          maxZoom: 5,
+        });
+      }
     };
     fitAllRef.current = fitAll;
     fitAll();
@@ -199,12 +222,31 @@ export default function LakesMap({
     if (selected && ringRef.current) {
       ringRef.current.setLatLng([selected.lat, selected.lng]);
       ringRef.current.bringToFront();
+      const ringElement = ringRef.current.getElement();
+      if (ringElement && !firstSelectionRef.current) {
+        ringElement.classList.remove("is-pulsing");
+        // reinicia la animación al cambiar de lago
+        void ringElement.getBoundingClientRect();
+        ringElement.classList.add("is-pulsing");
+      }
     }
+    firstSelectionRef.current = false;
 
     markersRef.current.forEach((marker, id) => {
+      const isSelected = id === activeLakeId;
       const element = marker.getElement();
       if (element) {
-        element.setAttribute("aria-pressed", id === activeLakeId ? "true" : "false");
+        element.setAttribute("aria-pressed", isSelected ? "true" : "false");
+        element.classList.toggle("is-selected", isSelected);
+      }
+      marker.setStyle({
+        fillColor: isSelected ? LAKE_SELECTED : LAKE_FILL,
+        color: "#ffffff",
+        weight: isSelected ? 3 : 2.5,
+      });
+      const tooltipElement = marker.getTooltip()?.getElement();
+      if (tooltipElement) {
+        tooltipElement.classList.toggle("is-selected", isSelected);
       }
     });
   }, [activeLakeId]);
